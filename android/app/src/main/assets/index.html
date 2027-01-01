@@ -3,271 +3,428 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>DUNGEON SURVIVAL V1</title>
 
 <style>
-*{
- box-sizing:border-box;
- -webkit-tap-highlight-color:transparent;
- -webkit-user-select:none;
- user-select:none;
+* {
+  box-sizing:border-box;
+  user-select:none;
+  -webkit-user-select:none;
+  -webkit-touch-callout:none;
+  -webkit-tap-highlight-color:transparent;
 }
-html,body{
- margin:0;width:100%;height:100%;overflow:hidden;
- background:#080d12;color:white;
- font-family:Arial,sans-serif;
- touch-action:none;
-}
-button{
- color:white;font-family:Arial,sans-serif;
- cursor:pointer;touch-action:none;
- user-select:none;-webkit-user-select:none;
- -webkit-touch-callout:none;
-}
-#intro{
- position:fixed;inset:0;z-index:100;
- background:radial-gradient(ellipse,#182338,#05070d 75%);
- display:flex;align-items:center;justify-content:center;
- flex-direction:column;overflow:hidden;
-}
-.dev{
- font-size:clamp(40px,10vw,85px);
- font-weight:1000;letter-spacing:8px;
- color:#f8df9a;position:relative;
- text-shadow:0 0 12px #d69a36,0 0 35px #d69a36;
- animation:appear 1.2s ease-out both;
-}
-.dev:after{
- content:"";position:absolute;top:-30%;left:-80%;
- width:35%;height:170%;
- background:linear-gradient(90deg,transparent,#fff8c8,transparent);
- transform:skewX(-25deg);
- animation:sweep 1.6s 1s ease-in-out infinite;
-}
-@keyframes sweep{to{left:150%}}
-@keyframes appear{
- from{opacity:0;transform:scale(.5);filter:blur(12px)}
- to{opacity:1;transform:scale(1);filter:blur(0)}
-}
-.introSub{color:#d4b875;letter-spacing:5px;font-size:12px;margin-top:18px}
-.introLine{width:180px;height:2px;background:#4b3920;margin-top:35px;overflow:hidden}
-.introLine:after{
- content:"";display:block;width:50%;height:100%;
- background:#ffe5a0;animation:load 2s infinite;
-}
-@keyframes load{to{transform:translateX(300%)}}
 
-#lobby{
- position:absolute;inset:0;overflow:hidden;
- background:linear-gradient(#101b31,#34415a 48%,#171b25);
+html,body {
+  margin:0;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  background:#090d14;
+  color:white;
+  font-family:Arial,sans-serif;
+  touch-action:none;
 }
-.skyGlow{
- position:absolute;width:70vw;height:70vw;
- border-radius:50%;background:#c68d4540;
- filter:blur(60px);top:5%;left:15%;
-}
-.moon{
- position:absolute;top:13%;left:48%;width:75px;height:75px;
- border-radius:50%;background:#f5dca3;
- box-shadow:0 0 50px #e4bb69;
-}
-.mountain{
- position:absolute;bottom:24%;width:0;height:0;
- border-left:35vw solid transparent;
- border-right:35vw solid transparent;
- border-bottom:40vh solid #1a2934;
-}
-.m1{left:-25%;border-bottom-color:#253746}
-.m2{right:-25%;border-bottom-color:#172632;transform:scale(1.2)}
-.castle{
- position:absolute;bottom:23%;left:50%;
- transform:translateX(-50%);width:220px;height:160px;
- background:#28313c;border:3px solid #647080;
- box-shadow:0 0 30px #0008;
-}
-.castle:before{
- content:"";position:absolute;left:70px;top:-65px;
- width:75px;height:65px;background:#343d4c;
- clip-path:polygon(50% 0,100% 100%,0 100%);
-}
-.tower{
- position:absolute;bottom:100%;width:48px;height:95px;
- background:#384453;border:3px solid #718093;
-}
-.tower:before{
- content:"";position:absolute;top:-30px;left:-4px;
- border-left:25px solid transparent;
- border-right:25px solid transparent;
- border-bottom:32px solid #596579;
-}
-.tower.left{left:-25px}
-.tower.right{right:-25px}
-.castleDoor{
- position:absolute;bottom:0;left:85px;width:50px;height:75px;
- background:#11151e;border:3px solid #927343;
- border-radius:30px 30px 0 0;
-}
-.window{
- position:absolute;top:35px;width:15px;height:25px;
- background:#ffc967;box-shadow:0 0 14px #ffc967;
-}
-.w1{left:35px}.w2{right:35px}
-.ground{
- position:absolute;bottom:0;width:100%;height:29%;
- background:linear-gradient(#29313a,#10151c);
- border-top:3px solid #6e6248;
-}
-.path{
- position:absolute;bottom:0;left:50%;
- transform:translateX(-50%);width:42%;height:30%;
- background:linear-gradient(90deg,#24272c,#4a4135,#24272c);
- clip-path:polygon(35% 0,65% 0,100% 100%,0 100%);
-}
-.hero{
- position:absolute;z-index:3;bottom:18%;left:50%;
- transform:translateX(-50%);width:100px;height:190px;
- animation:idle 2.8s ease-in-out infinite;
-}
-@keyframes idle{50%{transform:translate(-50%,-7px)}}
-.heroShadow{
- position:absolute;bottom:0;left:5px;width:90px;height:17px;
- border-radius:50%;background:#0009;filter:blur(5px);
-}
-.heroBody{
- position:absolute;bottom:30px;left:24px;
- width:52px;height:85px;
- background:linear-gradient(90deg,#26364e,#58708a,#202e45);
- border:3px solid #9a8259;border-radius:15px 15px 9px 9px;
-}
-.heroHead{
- position:absolute;top:22px;left:32px;width:36px;height:43px;
- background:#d5ad87;border-radius:45% 45% 40% 40%;
- border:3px solid #453a32;
-}
-.heroHair{
- position:absolute;top:17px;left:29px;width:42px;height:22px;
- background:#30251f;border-radius:50% 50% 20% 20%;
-}
-.heroCape{
- position:absolute;bottom:25px;left:12px;width:76px;height:100px;
- background:linear-gradient(90deg,#561f2b,#963c43,#421923);
- clip-path:polygon(20% 0,80% 0,100% 100%,0 100%);
- z-index:-1;
-}
-.heroSword{
- position:absolute;right:0;top:65px;width:7px;height:95px;
- background:linear-gradient(90deg,#a9b8c8,#fff,#71859c);
- transform:rotate(-25deg);border-radius:4px;
- box-shadow:0 0 10px #b9d7ff;
-}
-.heroSword:after{
- content:"";position:absolute;top:30px;left:-9px;
- width:25px;height:5px;background:#c99a45;
-}
-.topbar{
- position:absolute;z-index:10;top:0;left:0;right:0;
- padding:12px 16px;display:flex;
- justify-content:space-between;align-items:center;
- background:linear-gradient(#070b14dd,transparent);
-}
-.brand{font-weight:1000;color:#f3cb7b;font-size:16px}
-.currency{
- background:#111b29dd;border:1px solid #746044;
- padding:8px 12px;border-radius:8px;color:#f7d58b;font-size:12px;
-}
-.profile{
- position:absolute;z-index:8;top:70px;left:12px;
- background:#101a28ee;border:1px solid #80683f;
- padding:10px;border-radius:10px;min-width:145px;
-}
-.profile b{color:#f2ce80}
-.profile small{display:block;color:#b6c1d0;margin-top:6px}
-.levelbar{height:5px;background:#333;margin-top:8px}
-.levelbar span{display:block;width:35%;height:100%;background:#e4b65b}
-.menu{
- position:absolute;z-index:8;right:12px;top:75px;
- display:flex;flex-direction:column;gap:8px;
-}
-.menu button{
- background:linear-gradient(100deg,#182638ed,#35465b);
- border:1px solid #a68b59;border-radius:7px;
- padding:10px 15px;text-align:left;min-width:125px;
- font-weight:bold;font-size:12px;
-}
-.play{
- position:absolute;z-index:10;bottom:22px;left:50%;
- transform:translateX(-50%);width:190px;padding:15px;
- background:linear-gradient(#f4d28b,#a96a2d);
- color:#25180d;border:2px solid #ffe8ad;
- border-radius:8px;font-size:20px;font-weight:1000;
- box-shadow:0 0 25px #d79c4c88;
-}
-.play small{display:block;font-size:9px;letter-spacing:2px;margin-top:3px}
-.footer{position:absolute;bottom:8px;left:12px;color:#a9b2bd;font-size:9px}
 
-#panel{
- position:absolute;z-index:30;inset:0;
- background:#050912ef;display:flex;
- align-items:center;justify-content:center;padding:20px;
+button {
+  border:1px solid #b18a4c;
+  color:#fff2cf;
+  background:linear-gradient(135deg,#59401d,#241b13);
+  border-radius:10px;
+  padding:12px 18px;
+  font-weight:bold;
+  letter-spacing:1px;
+  touch-action:none;
 }
-.panelBox{
- width:min(420px,100%);
- background:linear-gradient(145deg,#26364b,#111a28);
- border:2px solid #a98b54;border-radius:12px;
- padding:22px;box-shadow:0 0 40px #000;
-}
-.panelBox h2{color:#f1ca7e;margin-top:0}
-.panelBox p{color:#c2ccda;line-height:1.6}
-.close{
- background:#8b3438;border:1px solid #e4a4a4;
- padding:9px 20px;border-radius:6px;
-}
-.hidden{display:none!important}
 
-#gameScreen{
- position:absolute;inset:0;background:#101c20;display:none;
+button:active {
+  transform:scale(.95);
+  filter:brightness(1.4);
 }
-#game{width:100%;height:100%;display:block;touch-action:none}
-#hud{
- position:absolute;top:10px;left:10px;
- background:#101923dd;padding:10px;
- border:1px solid #536879;border-radius:9px;
- min-width:170px;font-size:12px;pointer-events:none;
+
+#intro {
+  position:absolute;
+  inset:0;
+  z-index:20;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  background:radial-gradient(circle,#26364b,#080b12 70%);
+  animation:fadeIntro 1s ease;
 }
-#title{color:#e8b85c;font-weight:bold;font-size:15px}
-#hpbar{height:8px;background:#422;margin-top:5px}
-#hp{height:100%;width:100%;background:#e43d45}
-#message{
- position:absolute;top:100px;left:50%;
- transform:translateX(-50%);color:#ffdc83;
- font-weight:bold;text-align:center;white-space:nowrap;
- pointer-events:none;
+
+@keyframes fadeIntro {
+  from{opacity:0}
+  to{opacity:1}
 }
-#controls{
- position:absolute;bottom:20px;left:20px;right:20px;
- display:flex;justify-content:space-between;align-items:end;
- pointer-events:none;
+
+.dev {
+  font-size:clamp(35px,9vw,75px);
+  font-weight:1000;
+  letter-spacing:8px;
+  color:#f8d68b;
+  text-shadow:0 0 15px #f7b747,0 0 45px #d28a25;
+  overflow:hidden;
+  position:relative;
 }
-.pad{
- width:120px;height:120px;border-radius:50%;
- background:#ffffff20;border:2px solid #ffffff66;
- position:relative;touch-action:none;pointer-events:auto;
+
+.dev:after {
+  content:"";
+  position:absolute;
+  top:-20%;
+  left:-100%;
+  height:150%;
+  width:40%;
+  background:linear-gradient(90deg,transparent,#fff,transparent);
+  transform:skewX(-25deg);
+  animation:shine 2s infinite;
 }
-#stick{
- width:44px;height:44px;border-radius:50%;
- background:#d7e5f5aa;position:absolute;
- left:36px;top:36px;pointer-events:none;
+
+@keyframes shine {
+  to{left:150%}
 }
-#attack{
- border:2px solid #ffffff88;border-radius:50%;
- color:white;background:#a52e35dd;width:85px;height:85px;
- font-weight:bold;pointer-events:auto;touch-action:none;
+
+.intro-sub {
+  color:#c7b68d;
+  letter-spacing:5px;
+  margin-top:18px;
+  font-size:12px;
 }
-#exit{
- position:absolute;top:10px;right:10px;
- background:#293c52;border:1px solid #aaa;
- padding:8px;border-radius:6px;
+
+#lobby {
+  position:absolute;
+  inset:0;
+  display:none;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 50% 60%,#56634b 0%,transparent 45%),
+    linear-gradient(#101c32 0%,#293b45 55%,#111b20 100%);
+}
+
+.sky {
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(circle at 50% 25%,#e4b66b55,transparent 30%),
+    linear-gradient(180deg,#101b31,#40505a 65%,#17231e);
+}
+
+.moon {
+  position:absolute;
+  width:100px;
+  height:100px;
+  top:12%;
+  left:calc(50% - 50px);
+  border-radius:50%;
+  background:#f1d9a4;
+  box-shadow:0 0 55px #e9c77b;
+  opacity:.8;
+}
+
+.mountain {
+  position:absolute;
+  bottom:20%;
+  width:100%;
+  height:50%;
+  background:#192b2c;
+  clip-path:polygon(0 65%,15% 25%,30% 65%,47% 10%,66% 65%,82% 30%,100% 70%,100% 100%,0 100%);
+}
+
+.castle {
+  position:absolute;
+  bottom:18%;
+  left:50%;
+  transform:translateX(-50%);
+  width:65%;
+  height:42%;
+  background:linear-gradient(90deg,#26303a,#697078,#26303a);
+  clip-path:polygon(0 30%,15% 30%,15% 0,25% 0,25% 30%,40% 30%,40% 10%,60% 10%,60% 30%,75% 30%,75% 0,85% 0,85% 30%,100% 30%,100% 100%,0 100%);
+  filter:drop-shadow(0 0 15px #000);
+}
+
+.castle:after {
+  content:"";
+  position:absolute;
+  inset:30% 0 0;
+  background:repeating-linear-gradient(90deg,transparent 0 30px,#121c2a 31px 35px);
+}
+
+.lobby-title {
+  position:absolute;
+  top:3%;
+  width:100%;
+  text-align:center;
+  font-size:clamp(18px,4vw,30px);
+  letter-spacing:4px;
+  font-weight:1000;
+  color:#f5d28d;
+  text-shadow:0 3px 10px black;
+}
+
+.profile {
+  position:absolute;
+  top:12%;
+  left:3%;
+  width:190px;
+  max-width:35%;
+  padding:12px;
+  background:#101820dd;
+  border:1px solid #b38b4e;
+  border-radius:10px;
+}
+
+.profile strong {
+  color:#f5d28d;
+}
+
+.xpbar,.hpbar {
+  height:8px;
+  background:#302b28;
+  border-radius:20px;
+  overflow:hidden;
+  margin-top:8px;
+}
+
+.xpbar span {
+  display:block;
+  width:10%;
+  height:100%;
+  background:#e4b34e;
+}
+
+.hero {
+  position:absolute;
+  left:50%;
+  bottom:17%;
+  width:130px;
+  height:240px;
+  transform:translateX(-50%);
+  animation:idle 2s infinite ease-in-out;
+  filter:drop-shadow(0 10px 12px #000);
+}
+
+@keyframes idle {
+  0%,100%{transform:translate(-50%,0)}
+  50%{transform:translate(-50%,-7px)}
+}
+
+.hero-body {
+  position:absolute;
+  top:85px;
+  left:35px;
+  width:60px;
+  height:85px;
+  background:linear-gradient(90deg,#283b50,#aab9c8,#34445a);
+  border:3px solid #c4a568;
+  clip-path:polygon(15% 0,85% 0,100% 85%,75% 100%,25% 100%,0 85%);
+}
+
+.hero-head {
+  position:absolute;
+  top:30px;
+  left:43px;
+  width:45px;
+  height:55px;
+  background:linear-gradient(120deg,#d6dce1,#526174);
+  border:3px solid #c5a35f;
+  clip-path:polygon(15% 0,85% 0,100% 65%,50% 100%,0 65%);
+}
+
+.hero-head:after {
+  content:"";
+  position:absolute;
+  left:7px;
+  top:28px;
+  width:26px;
+  height:5px;
+  background:#ffb83c;
+  box-shadow:0 0 10px orange;
+}
+
+.hero-cape {
+  position:absolute;
+  top:82px;
+  left:23px;
+  width:85px;
+  height:120px;
+  background:#6a1d2d;
+  clip-path:polygon(15% 0,85% 0,100% 100%,0 100%);
+  z-index:-1;
+}
+
+.hero-leg {
+  position:absolute;
+  top:160px;
+  left:42px;
+  width:20px;
+  height:55px;
+  background:#35445b;
+  border:2px solid #b18b50;
+}
+
+.hero-leg.right {
+  left:70px;
+}
+
+.hero-sword {
+  position:absolute;
+  right:0;
+  top:95px;
+  width:8px;
+  height:95px;
+  background:linear-gradient(90deg,#8294a6,#fff,#8797a7);
+  transform:rotate(-25deg);
+  box-shadow:0 0 10px #a9d4ff;
+}
+
+.menu-right {
+  position:absolute;
+  right:3%;
+  top:20%;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.menu-right button {
+  min-width:115px;
+}
+
+.play-area {
+  position:absolute;
+  bottom:4%;
+  left:50%;
+  transform:translateX(-50%);
+}
+
+#playButton {
+  font-size:22px;
+  padding:15px 55px;
+  background:linear-gradient(135deg,#b57b2b,#573719);
+  border:2px solid #f5d18b;
+  box-shadow:0 0 25px #e6a74766;
+}
+
+.currency {
+  position:absolute;
+  right:3%;
+  top:4%;
+  color:#f5d28d;
+  font-weight:bold;
+}
+
+#gameScreen {
+  position:absolute;
+  inset:0;
+  display:none;
+  background:#101b1c;
+}
+
+#game {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+}
+
+.hud {
+  position:absolute;
+  top:10px;
+  left:12px;
+  min-width:180px;
+  padding:10px;
+  background:#090e14d9;
+  border:1px solid #8e754a;
+  border-radius:8px;
+  font-size:12px;
+}
+
+.hpbar span {
+  display:block;
+  width:100%;
+  height:100%;
+  background:linear-gradient(90deg,#a51e25,#f34a38);
+}
+
+#message {
+  color:#f5d28d;
+  font-weight:bold;
+  margin-top:5px;
+}
+
+#pad {
+  position:absolute;
+  left:25px;
+  bottom:25px;
+  width:110px;
+  height:110px;
+  border-radius:50%;
+  background:#ffffff22;
+  border:2px solid #ffffff66;
+  touch-action:none;
+}
+
+#stick {
+  position:absolute;
+  left:36px;
+  top:36px;
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  background:#d7b36c;
+  border:2px solid white;
+  box-shadow:0 0 12px #d7b36c;
+  pointer-events:none;
+}
+
+#attack {
+  position:absolute;
+  right:28px;
+  bottom:35px;
+  width:85px;
+  height:85px;
+  border-radius:50%;
+  font-size:14px;
+  background:radial-gradient(circle,#bd4533,#4e1118);
+  border:3px solid #e4bb75;
+  touch-action:none;
+}
+
+#back {
+  position:absolute;
+  right:12px;
+  top:12px;
+  padding:8px 12px;
+}
+
+#menuPanel {
+  display:none;
+  position:absolute;
+  inset:0;
+  z-index:10;
+  background:#000b;
+  align-items:center;
+  justify-content:center;
+}
+
+.panel {
+  width:80%;
+  max-width:380px;
+  padding:25px;
+  text-align:center;
+  background:linear-gradient(135deg,#273442,#111820);
+  border:2px solid #b18a4c;
+  border-radius:15px;
+}
+
+.panel h2 {
+  color:#f5d28d;
+}
+
+#gameStats {
+  color:#f3d391;
+  margin-top:5px;
 }
 </style>
 </head>
@@ -275,433 +432,778 @@ button{
 <body>
 
 <div id="intro">
- <div class="dev">DEV ALBY</div>
- <div class="introSub">CREATED BY</div>
- <div class="introLine"></div>
+  <div class="dev">DEV ALBY</div>
+  <div class="intro-sub">PRESENTS</div>
 </div>
 
 <div id="lobby">
- <div class="skyGlow"></div>
- <div class="moon"></div>
- <div class="mountain m1"></div>
- <div class="mountain m2"></div>
- <div class="castle">
-  <div class="tower left"></div>
-  <div class="tower right"></div>
-  <div class="window w1"></div>
-  <div class="window w2"></div>
-  <div class="castleDoor"></div>
- </div>
- <div class="ground"></div>
- <div class="path"></div>
+  <div class="sky"></div>
+  <div class="moon"></div>
+  <div class="mountain"></div>
+  <div class="castle"></div>
 
- <div class="hero">
-  <div class="heroCape"></div>
-  <div class="heroHead"></div>
-  <div class="heroHair"></div>
-  <div class="heroBody"></div>
-  <div class="heroSword"></div>
-  <div class="heroShadow"></div>
- </div>
+  <div class="lobby-title">DUNGEON SURVIVAL</div>
 
- <div class="topbar">
-  <div class="brand">⚔ DUNGEON SURVIVAL</div>
-  <div class="currency">🪙 1,000 &nbsp; 💎 50</div>
- </div>
+  <div class="profile">
+    <strong>DEV ALBY</strong>
+    <div>WARRIOR · LEVEL <span id="lobbyLevel">1</span></div>
+    <div class="xpbar"><span id="lobbyXp"></span></div>
+    <small>HERO EXPERIENCE</small>
+  </div>
 
- <div class="profile">
-  <b>DEV ALBY</b>
-  <small>WARRIOR · LEVEL 1</small>
-  <div class="levelbar"><span></span></div>
-  <small>XP 35 / 100</small>
- </div>
+  <div class="currency">GOLD: 1000 ✦</div>
 
- <div class="menu">
-  <button onclick="openPanel('CHARACTER')">🛡 CHARACTER</button>
-  <button onclick="openPanel('INVENTORY')">🎒 INVENTORY</button>
-  <button onclick="openPanel('PET')">🐺 PET</button>
-  <button onclick="openPanel('SHOP')">🏪 SHOP</button>
-  <button onclick="openPanel('MISSIONS')">📜 MISSIONS</button>
- </div>
+  <div class="hero">
+    <div class="hero-cape"></div>
+    <div class="hero-leg"></div>
+    <div class="hero-leg right"></div>
+    <div class="hero-body"></div>
+    <div class="hero-head"></div>
+    <div class="hero-sword"></div>
+  </div>
 
- <button class="play" onclick="startGame()">⚔ PLAY<small>ENTER THE DUNGEON</small></button>
- <div class="footer">DUNGEON SURVIVAL V1 · CREATED BY DEV ALBY</div>
+  <div class="menu-right">
+    <button onclick="openPanel('CHARACTER')">CHARACTER</button>
+    <button onclick="openPanel('INVENTORY')">INVENTORY</button>
+    <button onclick="openPanel('PET')">PET</button>
+    <button onclick="openPanel('MISSIONS')">MISSIONS</button>
+    <button onclick="openPanel('SHOP')">SHOP</button>
+  </div>
+
+  <div class="play-area">
+    <button id="playButton" onclick="startGame()">▶ PLAY</button>
+  </div>
 </div>
 
-<div id="panel" class="hidden">
- <div class="panelBox">
-  <h2 id="panelTitle">CHARACTER</h2>
-  <p id="panelText"></p>
-  <button class="close" onclick="closePanel()">CLOSE</button>
- </div>
+<div id="menuPanel">
+  <div class="panel">
+    <h2 id="panelTitle">CHARACTER</h2>
+    <p id="panelText">DEV ALBY - DARK KNIGHT</p>
+    <button onclick="closePanel()">CLOSE</button>
+  </div>
 </div>
 
 <div id="gameScreen">
- <canvas id="game"></canvas>
- <div id="hud">
-  <div id="title">⚔ DUNGEON SURVIVAL</div>
-  <div id="stats">LEVEL 1 | XP 0</div>
-  <div>HP: <span id="health">100</span>/100</div>
-  <div id="hpbar"><div id="hp"></div></div>
-  <div>MONSTERS: <span id="count">0</span></div>
-  <div>SCORE: <span id="score">0</span></div>
- </div>
- <div id="message">SURVIVE THE DUNGEON!</div>
- <button id="exit" onclick="backLobby()">LOBBY</button>
- <div id="controls">
-  <div class="pad" id="pad"><div id="stick"></div></div>
-  <button id="attack">⚔<br>ATTACK</button>
- </div>
+  <canvas id="game"></canvas>
+
+  <div class="hud">
+    <strong>DEV ALBY</strong>
+    <div id="gameStats">LEVEL 1</div>
+    <div>HP: <span id="health">100</span></div>
+    <div class="hpbar"><span id="hp"></span></div>
+    <div>SCORE: <span id="score">0</span></div>
+    <div>MONSTERS: <span id="count">0</span></div>
+    <div id="message">SURVIVE THE DUNGEON!</div>
+  </div>
+
+  <button id="back" onclick="backLobby()">LOBBY</button>
+
+  <div id="pad">
+    <div id="stick"></div>
+  </div>
+
+  <button id="attack">ATTACK</button>
 </div>
 
 <script>
-/* AUDIO ENGINE */
-let audioCtx=null;
+/* AUDIO */
+let audioContext=null;
 
 function initAudio(){
- if(!audioCtx){
-  const AudioContext=window.AudioContext||window.webkitAudioContext;
-  if(AudioContext)audioCtx=new AudioContext();
- }
- if(audioCtx&&audioCtx.state==="suspended")audioCtx.resume();
+  if(!audioContext){
+    const AudioCtx=window.AudioContext||window.webkitAudioContext;
+    if(AudioCtx)audioContext=new AudioCtx();
+  }
+  if(audioContext&&audioContext.state==="suspended"){
+    audioContext.resume();
+  }
 }
 
-function tone(freq,duration,type,volume,slide){
- if(!audioCtx)return;
- const osc=audioCtx.createOscillator();
- const gain=audioCtx.createGain();
- const now=audioCtx.currentTime;
- osc.type=type;
- osc.frequency.setValueAtTime(freq,now);
- if(slide)osc.frequency.exponentialRampToValueAtTime(slide,now+duration);
- gain.gain.setValueAtTime(volume,now);
- gain.gain.exponentialRampToValueAtTime(.001,now+duration);
- osc.connect(gain);
- gain.connect(audioCtx.destination);
- osc.start(now);
- osc.stop(now+duration);
+function tone(freq,duration,type="sine",volume=.04){
+  initAudio();
+  if(!audioContext)return;
+
+  const osc=audioContext.createOscillator();
+  const gain=audioContext.createGain();
+
+  osc.type=type;
+  osc.frequency.setValueAtTime(freq,audioContext.currentTime);
+  gain.gain.setValueAtTime(volume,audioContext.currentTime);
+  gain.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+duration);
+
+  osc.connect(gain);
+  gain.connect(audioContext.destination);
+  osc.start();
+  osc.stop(audioContext.currentTime+duration);
 }
 
-function playTouch(){
- initAudio();
- tone(650,.055,"sine",.045,850);
-}
-function playMenu(){
- initAudio();
- tone(520,.08,"sine",.05,720);
- setTimeout(()=>tone(780,.09,"sine",.035,900),55);
-}
+function playTouch(){tone(650,.07,"sine",.025)}
+function playMenu(){tone(520,.08);setTimeout(()=>tone(760,.1),75)}
 function playAttack(){
- initAudio();
- tone(230,.18,"sawtooth",.065,75);
- setTimeout(()=>tone(700,.08,"triangle",.035,180),35);
+  tone(150,.12,"sawtooth",.05);
+  setTimeout(()=>tone(90,.1,"triangle",.04),50);
 }
 function playStart(){
- initAudio();
- tone(440,.12,"triangle",.06,660);
- setTimeout(()=>tone(660,.18,"triangle",.05,990),100);
+  tone(440,.15);
+  setTimeout(()=>tone(660,.2),130);
 }
-function playDamage(){
- tone(130,.12,"square",.035,65);
-}
+function playDamage(){tone(85,.18,"sawtooth",.06)}
 
 /* INTRO */
 setTimeout(()=>{
- document.getElementById("intro").style.display="none";
-},4500);
-
-/* MENU */
-const panelInfo={
- CHARACTER:"Your Warrior is ready for battle. Character equipment and appearance upgrades will be added in future V1 updates.",
- INVENTORY:"Your inventory is currently empty. Weapons, armor, materials and treasures will appear here.",
- PET:"Your loyal companion is waiting. Pet collection and pet abilities are planned for V1.",
- SHOP:"Visit the shop to prepare for your adventure. Equipment and item trading will be added.",
- MISSIONS:"Daily missions and dungeon challenges will be added to your adventure."
-};
+  document.getElementById("intro").style.display="none";
+  document.getElementById("lobby").style.display="block";
+},3500);
 
 function openPanel(name){
- playMenu();
- document.getElementById("panelTitle").textContent=name;
- document.getElementById("panelText").textContent=panelInfo[name];
- document.getElementById("panel").classList.remove("hidden");
-}
-function closePanel(){
- playTouch();
- document.getElementById("panel").classList.add("hidden");
+  playMenu();
+  document.getElementById("panelTitle").textContent=name;
+  const descriptions={
+    CHARACTER:"DEV ALBY - DARK KNIGHT. HERO UTAMA DUNGEON SURVIVAL.",
+    INVENTORY:"INVENTORY SYSTEM - EQUIPMENT AND ITEMS.",
+    PET:"PET SYSTEM - COMPANION ADVENTURE.",
+    MISSIONS:"MISSIONS - SURVIVE AND DEFEAT MONSTERS.",
+    SHOP:"SHOP - EQUIPMENT AND UPGRADES."
+  };
+  document.getElementById("panelText").textContent=descriptions[name]||name;
+  document.getElementById("menuPanel").style.display="flex";
 }
 
-/* GAME */
+function closePanel(){
+  playTouch();
+  document.getElementById("menuPanel").style.display="none";
+}
+
+/* GAME ENGINE */
 const canvas=document.getElementById("game");
 const ctx=canvas.getContext("2d");
+
 let W=0,H=0;
+let playing=false;
+let gameOver=false;
+let lastTime=0;
+let attackEffect=0;
+let spawnTimer=0;
 
-function resize(){
- const rect=canvas.getBoundingClientRect();
- W=canvas.width=Math.max(1,rect.width);
- H=canvas.height=Math.max(1,rect.height);
-}
+const player={
+  x:0,y:0,r:17,
+  hp:100,maxHp:100,
+  level:1,xp:0,score:0,
+  speed:220
+};
 
-const player={x:0,y:0,r:17,hp:100,speed:3,level:1,xp:0,score:0};
 let enemies=[];
 let joy={x:0,y:0};
+let activePointer=null;
 let keys={};
 let lastAttack=0;
-let gameOver=false;
-let playing=false;
 
-function spawnEnemy(){
- enemies.push({
-  x:Math.random()*W,
-  y:Math.random()*H,
-  r:15,hp:2,
-  speed:.65+Math.random()*.5
- });
+function resize(){
+  const rect=canvas.getBoundingClientRect();
+  const dpr=Math.min(window.devicePixelRatio||1,2);
+
+  W=rect.width;
+  H=rect.height;
+
+  canvas.width=Math.round(W*dpr);
+  canvas.height=Math.round(H*dpr);
+
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+}
+
+function monsterStats(level){
+  return {
+    size:15+Math.min(level-1,30)*1.7,
+    hp:35+level*15,
+    speed:48+Math.min(level,30)*2.2,
+    damage:5+level*1.5
+  };
 }
 
 function startGame(){
- initAudio();
- playStart();
- document.getElementById("lobby").style.display="none";
- document.getElementById("gameScreen").style.display="block";
- resize();
+  initAudio();
+  playStart();
 
- player.x=W/2;
- player.y=H/2;
- player.hp=100;
- player.xp=0;
- player.score=0;
- player.level=1;
+  document.getElementById("lobby").style.display="none";
+  document.getElementById("gameScreen").style.display="block";
 
- enemies=[];
- for(let i=0;i<7;i++)spawnEnemy();
+  resize();
 
- gameOver=false;
- playing=true;
- document.getElementById("message").textContent="SURVIVE THE DUNGEON!";
+  player.x=W/2;
+  player.y=H/2;
+  player.hp=100;
+  player.maxHp=100;
+  player.level=1;
+  player.xp=0;
+  player.score=0;
+
+  enemies=[];
+  for(let i=0;i<6;i++)spawnEnemy();
+
+  gameOver=false;
+  playing=true;
+  lastTime=performance.now();
+
+  document.getElementById("message").textContent="SURVIVE THE DUNGEON!";
+  updateHud();
 }
 
 function backLobby(){
- playMenu();
- playing=false;
- document.getElementById("gameScreen").style.display="none";
- document.getElementById("lobby").style.display="block";
- release();
+  playMenu();
+  playing=false;
+  releaseJoystick();
+
+  document.getElementById("gameScreen").style.display="none";
+  document.getElementById("lobby").style.display="block";
+
+  document.getElementById("lobbyLevel").textContent=player.level;
+  document.getElementById("lobbyXp").style.width=player.xp+"%";
 }
 
-function drawWorld(){
- ctx.fillStyle="#101c20";
- ctx.fillRect(0,0,W,H);
- ctx.strokeStyle="#253b36";
- ctx.lineWidth=1;
+function spawnEnemy(){
+  const s=monsterStats(player.level);
+  const side=Math.floor(Math.random()*4);
 
- for(let x=0;x<W;x+=48){
-  ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();
- }
- for(let y=0;y<H;y+=48){
-  ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();
- }
- for(let i=0;i<35;i++){
-  const x=(i*137)%W;
-  const y=(i*83)%H;
-  ctx.fillStyle="#293735";
-  ctx.fillRect(x,y,25,15);
- }
+  let x=0,y=0;
+
+  if(side===0){x=0;y=Math.random()*H}
+  if(side===1){x=W;y=Math.random()*H}
+  if(side===2){x=Math.random()*W;y=0}
+  if(side===3){x=Math.random()*W;y=H}
+
+  enemies.push({
+    x,y,
+    r:s.size,
+    hp:s.hp,
+    maxHp:s.hp,
+    speed:s.speed,
+    damage:s.damage,
+    level:player.level,
+    attackTimer:Math.random()*2,
+    windup:0,
+    charge:0,
+    dirX:0,
+    dirY:0,
+    hitCooldown:0
+  });
 }
 
-function drawPlayer(){
- ctx.save();
- ctx.translate(player.x,player.y);
- ctx.fillStyle="#0008";
- ctx.beginPath();
- ctx.ellipse(0,15,20,8,0,0,Math.PI*2);
- ctx.fill();
- ctx.fillStyle="#243f68";
- ctx.beginPath();
- ctx.arc(0,0,player.r,0,Math.PI*2);
- ctx.fill();
- ctx.fillStyle="#e6d8c3";
- ctx.beginPath();
- ctx.arc(0,-5,8,0,Math.PI*2);
- ctx.fill();
- ctx.strokeStyle="#d9dce5";
- ctx.lineWidth=4;
- ctx.beginPath();
- ctx.moveTo(9,2);
- ctx.lineTo(23,-17);
- ctx.stroke();
- ctx.restore();
+function levelUp(){
+  player.level++;
+  player.xp=0;
+
+  document.getElementById("message").textContent=
+    "LEVEL UP! MONSTERS HAVE EVOLVED!";
+
+  // Existing monsters evolve immediately.
+  enemies.forEach(e=>{
+    const s=monsterStats(player.level);
+    e.level=player.level;
+    e.r=s.size;
+    e.hp=s.hp;
+    e.maxHp=s.hp;
+    e.speed=s.speed;
+    e.damage=s.damage;
+  });
+
+  playStart();
 }
 
-function drawEnemy(e){
- ctx.fillStyle="#0008";
- ctx.beginPath();
- ctx.ellipse(e.x,e.y+12,17,7,0,0,Math.PI*2);
- ctx.fill();
- ctx.fillStyle="#a53c35";
- ctx.beginPath();
- ctx.arc(e.x,e.y,e.r,0,Math.PI*2);
- ctx.fill();
- ctx.fillStyle="#ffe0a0";
- ctx.fillRect(e.x-7,e.y-4,4,4);
- ctx.fillRect(e.x+4,e.y-4,4,4);
+function updateHud(){
+  document.getElementById("health").textContent=Math.ceil(player.hp);
+  document.getElementById("hp").style.width=
+    Math.max(0,player.hp/player.maxHp*100)+"%";
+
+  document.getElementById("score").textContent=player.score;
+  document.getElementById("count").textContent=enemies.length;
+
+  document.getElementById("gameStats").textContent=
+    "HERO LEVEL "+player.level+" | MONSTER LEVEL "+player.level+
+    " | XP "+player.xp+"/100";
 }
 
 function attack(){
- if(!playing||gameOver)return;
- const now=Date.now();
- if(now-lastAttack<450)return;
- lastAttack=now;
- playAttack();
+  if(!playing||gameOver)return;
 
- enemies=enemies.filter(e=>{
-  const d=Math.hypot(e.x-player.x,e.y-player.y);
-  if(d<75){
-   e.hp--;
-   if(e.hp<=0){
-    player.score+=10;
-    player.xp+=20;
-    if(player.xp>=100){
-     player.xp-=100;
-     player.level++;
+  const now=performance.now();
+  if(now-lastAttack<400)return;
+
+  lastAttack=now;
+  attackEffect=.18;
+  playAttack();
+
+  enemies=enemies.filter(e=>{
+    const dx=e.x-player.x;
+    const dy=e.y-player.y;
+    const distance=Math.hypot(dx,dy);
+
+    if(distance<90+e.r*.4){
+      e.hp-=25+player.level*8;
+
+      if(e.hp<=0){
+        player.score+=10*e.level;
+        player.xp+=20;
+
+        if(player.xp>=100)levelUp();
+        return false;
+      }
     }
-    return false;
-   }
+
+    return true;
+  });
+
+  updateHud();
+}
+
+/* BACKGROUND */
+function drawWorld(){
+  ctx.fillStyle="#101b1b";
+  ctx.fillRect(0,0,W,H);
+
+  ctx.strokeStyle="#253831";
+  ctx.lineWidth=1;
+
+  for(let x=0;x<W;x+=48){
+    ctx.beginPath();
+    ctx.moveTo(x,0);
+    ctx.lineTo(x,H);
+    ctx.stroke();
   }
-  return true;
- });
+
+  for(let y=0;y<H;y+=48){
+    ctx.beginPath();
+    ctx.moveTo(0,y);
+    ctx.lineTo(W,y);
+    ctx.stroke();
+  }
+
+  for(let i=0;i<30;i++){
+    const x=(i*137)%Math.max(W,1);
+    const y=(i*83)%Math.max(H,1);
+
+    ctx.fillStyle="#27352e";
+    ctx.fillRect(x,y,25,15);
+  }
 }
 
-function update(){
- if(!playing||gameOver)return;
+/* HERO KNIGHT */
+function drawPlayer(){
+  ctx.save();
+  ctx.translate(player.x,player.y);
 
- let dx=joy.x;
- let dy=joy.y;
+  ctx.fillStyle="#0009";
+  ctx.beginPath();
+  ctx.ellipse(0,20,24,8,0,0,Math.PI*2);
+  ctx.fill();
 
- if(keys.ArrowLeft||keys.a)dx--;
- if(keys.ArrowRight||keys.d)dx++;
- if(keys.ArrowUp||keys.w)dy--;
- if(keys.ArrowDown||keys.s)dy++;
+  // Cape
+  ctx.fillStyle="#701e30";
+  ctx.beginPath();
+  ctx.moveTo(-12,-12);
+  ctx.lineTo(12,-12);
+  ctx.lineTo(21,29);
+  ctx.lineTo(-20,29);
+  ctx.closePath();
+  ctx.fill();
 
- const len=Math.hypot(dx,dy)||1;
- player.x+=dx/len*player.speed;
- player.y+=dy/len*player.speed;
+  // Legs
+  ctx.fillStyle="#28394e";
+  ctx.fillRect(-12,8,10,17);
+  ctx.fillRect(4,8,10,17);
 
- player.x=Math.max(20,Math.min(W-20,player.x));
- player.y=Math.max(20,Math.min(H-20,player.y));
+  // Armor
+  const armor=ctx.createLinearGradient(-15,0,15,0);
+  armor.addColorStop(0,"#28384d");
+  armor.addColorStop(.5,"#c1cbd3");
+  armor.addColorStop(1,"#34465c");
 
- enemies.forEach(e=>{
-  const d=Math.hypot(player.x-e.x,player.y-e.y)||1;
-  e.x+=(player.x-e.x)/d*e.speed;
-  e.y+=(player.y-e.y)/d*e.speed;
+  ctx.fillStyle=armor;
+  ctx.beginPath();
+  ctx.moveTo(-14,-15);
+  ctx.lineTo(14,-15);
+  ctx.lineTo(13,11);
+  ctx.lineTo(-13,11);
+  ctx.closePath();
+  ctx.fill();
 
-  if(d<player.r+e.r)player.hp-=.08;
- });
+  ctx.strokeStyle="#d7b16d";
+  ctx.lineWidth=2;
+  ctx.stroke();
 
- if(player.hp<=0){
-  player.hp=0;
-  gameOver=true;
-  document.getElementById("message").textContent="YOU DIED - RETURN TO LOBBY";
- }
+  // Shoulder guards
+  ctx.fillStyle="#a98a50";
+  ctx.beginPath();
+  ctx.arc(-15,-10,7,0,Math.PI*2);
+  ctx.arc(15,-10,7,0,Math.PI*2);
+  ctx.fill();
 
- if(enemies.length<7&&Math.random()<.008)spawnEnemy();
+  // Helmet
+  ctx.fillStyle="#a8b5c2";
+  ctx.beginPath();
+  ctx.moveTo(-11,-17);
+  ctx.lineTo(-9,-30);
+  ctx.lineTo(0,-36);
+  ctx.lineTo(9,-30);
+  ctx.lineTo(11,-17);
+  ctx.closePath();
+  ctx.fill();
 
- document.getElementById("health").textContent=Math.ceil(player.hp);
- document.getElementById("hp").style.width=player.hp+"%";
- document.getElementById("count").textContent=enemies.length;
- document.getElementById("score").textContent=player.score;
- document.getElementById("stats").textContent="LEVEL "+player.level+" | XP "+player.xp;
+  ctx.strokeStyle="#e1c078";
+  ctx.stroke();
+
+  // Glowing eyes
+  ctx.fillStyle="#ffbd45";
+  ctx.shadowColor="#ff9d25";
+  ctx.shadowBlur=12;
+  ctx.fillRect(-7,-24,14,3);
+  ctx.shadowBlur=0;
+
+  // Crest
+  ctx.fillStyle="#8b2537";
+  ctx.beginPath();
+  ctx.moveTo(0,-36);
+  ctx.lineTo(-4,-45);
+  ctx.lineTo(4,-45);
+  ctx.closePath();
+  ctx.fill();
+
+  // Sword
+  ctx.save();
+  ctx.translate(14,-5);
+  ctx.rotate(-.4);
+  ctx.fillStyle="#e5efff";
+  ctx.fillRect(0,-27,5,38);
+  ctx.fillStyle="#d4aa60";
+  ctx.fillRect(-5,7,15,4);
+  ctx.restore();
+
+  ctx.restore();
 }
 
-function render(){
- if(!playing)return;
- drawWorld();
- enemies.forEach(drawEnemy);
- drawPlayer();
+/* EVOLVING MONSTER */
+function drawEnemy(e){
+  const t=performance.now()/180;
+  const r=e.r*(1+Math.sin(t+e.x*.02)*.025);
+
+  ctx.save();
+  ctx.translate(e.x,e.y);
+
+  // Shadow
+  ctx.fillStyle="#000a";
+  ctx.beginPath();
+  ctx.ellipse(0,r*.8,r*1.3,r*.4,0,0,Math.PI*2);
+  ctx.fill();
+
+  // Aura for evolved monsters
+  if(e.level>=3){
+    ctx.fillStyle=e.level>=10?"#ff161633":"#a51d3333";
+    ctx.beginPath();
+    ctx.arc(0,0,r*1.7,0,Math.PI*2);
+    ctx.fill();
+  }
+
+  // Monster body
+  const body=ctx.createRadialGradient(-r*.3,-r*.4,2,0,0,r*1.3);
+  body.addColorStop(0,e.level>=10?"#bc3742":"#a85a3d");
+  body.addColorStop(.55,e.level>=5?"#62232c":"#55332a");
+  body.addColorStop(1,"#170b12");
+
+  ctx.fillStyle=body;
+  ctx.beginPath();
+  ctx.ellipse(0,0,r,r*1.15,0,0,Math.PI*2);
+  ctx.fill();
+
+  // Growing horns
+  const horn=r*(.75+Math.min(e.level,25)*.035);
+
+  ctx.fillStyle="#d2b58b";
+  ctx.beginPath();
+  ctx.moveTo(-r*.65,-r*.55);
+  ctx.lineTo(-horn,-r*1.9);
+  ctx.lineTo(-r*.1,-r*.75);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.moveTo(r*.65,-r*.55);
+  ctx.lineTo(horn,-r*1.9);
+  ctx.lineTo(r*.1,-r*.75);
+  ctx.closePath();
+  ctx.fill();
+
+  // Eyes
+  ctx.fillStyle="#ff3028";
+  ctx.shadowColor="#ff1010";
+  ctx.shadowBlur=15+e.level;
+  ctx.fillRect(-r*.48,-r*.35,r*.3,r*.13);
+  ctx.fillRect(r*.18,-r*.35,r*.3,r*.13);
+  ctx.shadowBlur=0;
+
+  // Mouth
+  ctx.fillStyle="#13080b";
+  ctx.beginPath();
+  ctx.moveTo(-r*.35,r*.2);
+  ctx.lineTo(r*.35,r*.2);
+  ctx.lineTo(0,r*.55);
+  ctx.closePath();
+  ctx.fill();
+
+  // Claws
+  ctx.strokeStyle="#e0cdb2";
+  ctx.lineWidth=Math.max(2,r*.12);
+  ctx.beginPath();
+  ctx.moveTo(-r*.7,r*.3);
+  ctx.lineTo(-r*1.1,r*.75);
+  ctx.moveTo(r*.7,r*.3);
+  ctx.lineTo(r*1.1,r*.75);
+  ctx.stroke();
+
+  // HP bar
+  ctx.fillStyle="#260a12";
+  ctx.fillRect(-r,-r*2.2,r*2,5);
+  ctx.fillStyle="#f23a42";
+  ctx.fillRect(-r,-r*2.2,r*2*Math.max(0,e.hp/e.maxHp),5);
+
+  ctx.fillStyle="#ffe3a3";
+  ctx.font="bold 11px Arial";
+  ctx.textAlign="center";
+  ctx.fillText("LV."+e.level,0,-r*2.5);
+
+  // Warning ring before charge
+  if(e.windup>0){
+    ctx.strokeStyle="#ff2929";
+    ctx.lineWidth=3;
+    ctx.beginPath();
+    ctx.arc(0,0,r*1.5,0,Math.PI*2);
+    ctx.stroke();
+  }
+
+  ctx.restore();
 }
 
-function loop(){
- update();
- render();
- requestAnimationFrame(loop);
+/* MONSTER ATTACK AI */
+function updateMonster(e,dt){
+  const dx=player.x-e.x;
+  const dy=player.y-e.y;
+  const d=Math.hypot(dx,dy)||1;
+
+  e.hitCooldown=Math.max(0,e.hitCooldown-dt);
+
+  if(e.windup>0){
+    e.windup-=dt;
+
+    if(e.windup<=0){
+      e.charge=.35;
+      e.dirX=dx/d;
+      e.dirY=dy/d;
+    }
+    return;
+  }
+
+  if(e.charge>0){
+    e.x+=e.dirX*(e.speed*4)*dt;
+    e.y+=e.dirY*(e.speed*4)*dt;
+    e.charge-=dt;
+
+    if(Math.hypot(player.x-e.x,player.y-e.y)<player.r+e.r&&e.hitCooldown<=0){
+      player.hp-=e.damage;
+      e.hitCooldown=.8;
+      playDamage();
+    }
+    return;
+  }
+
+  e.x+=dx/d*e.speed*dt;
+  e.y+=dy/d*e.speed*dt;
+
+  if(d<player.r+e.r&&e.hitCooldown<=0){
+    player.hp-=e.damage*.3;
+    e.hitCooldown=.7;
+  }
+
+  e.attackTimer+=dt;
+
+  if(d<220&&e.attackTimer>2.5){
+    e.windup=.55;
+    e.attackTimer=0;
+  }
 }
-loop();
-
-/* KEYBOARD */
-addEventListener("keydown",e=>{
- keys[e.key]=true;
-});
-addEventListener("keyup",e=>{
- keys[e.key]=false;
-});
-
-/* ATTACK BUTTON: PREVENT LONG-PRESS MENU */
-const attackButton=document.getElementById("attack");
-
-attackButton.addEventListener("contextmenu",e=>e.preventDefault());
-attackButton.addEventListener("selectstart",e=>e.preventDefault());
-attackButton.addEventListener("pointerdown",e=>{
- e.preventDefault();
- attack();
-});
 
 /* JOYSTICK */
 const pad=document.getElementById("pad");
 const stick=document.getElementById("stick");
-let activePointer=null;
 
 function moveJoystick(e){
- const rect=pad.getBoundingClientRect();
- let x=e.clientX-(rect.left+rect.width/2);
- let y=e.clientY-(rect.top+rect.height/2);
- const max=38;
- const distance=Math.hypot(x,y)||1;
+  const rect=pad.getBoundingClientRect();
 
- if(distance>max){
-  x=x/distance*max;
-  y=y/distance*max;
- }
+  let x=e.clientX-(rect.left+rect.width/2);
+  let y=e.clientY-(rect.top+rect.height/2);
 
- joy.x=x/max;
- joy.y=y/max;
+  const max=38;
+  const distance=Math.hypot(x,y)||1;
 
- stick.style.left=(36+x)+"px";
- stick.style.top=(36+y)+"px";
+  if(distance>max){
+    x=x/distance*max;
+    y=y/distance*max;
+  }
+
+  joy.x=x/max;
+  joy.y=y/max;
+
+  stick.style.left=(36+x)+"px";
+  stick.style.top=(36+y)+"px";
+}
+
+function releaseJoystick(){
+  activePointer=null;
+  joy.x=0;
+  joy.y=0;
+  stick.style.left="36px";
+  stick.style.top="36px";
 }
 
 pad.addEventListener("contextmenu",e=>e.preventDefault());
+
 pad.addEventListener("pointerdown",e=>{
- e.preventDefault();
- initAudio();
+  e.preventDefault();
+  initAudio();
 
- if(activePointer!==null)return;
- activePointer=e.pointerId;
+  if(activePointer!==null)return;
 
- try{pad.setPointerCapture(e.pointerId)}catch(err){}
- moveJoystick(e);
+  activePointer=e.pointerId;
+
+  try{pad.setPointerCapture(e.pointerId)}catch(err){}
+
+  moveJoystick(e);
 });
 
 pad.addEventListener("pointermove",e=>{
- if(e.pointerId!==activePointer)return;
- e.preventDefault();
- moveJoystick(e);
+  if(e.pointerId!==activePointer)return;
+  e.preventDefault();
+  moveJoystick(e);
 });
 
-function release(e){
- if(e&&activePointer!==null&&e.pointerId!==activePointer)return;
- activePointer=null;
- joy.x=0;
- joy.y=0;
- stick.style.left="36px";
- stick.style.top="36px";
+pad.addEventListener("pointerup",e=>{
+  if(e.pointerId===activePointer)releaseJoystick();
+});
+
+pad.addEventListener("pointercancel",e=>{
+  if(e.pointerId===activePointer)releaseJoystick();
+});
+
+pad.addEventListener("lostpointercapture",()=>{
+  releaseJoystick();
+});
+
+/* ATTACK CONTROL */
+const attackButton=document.getElementById("attack");
+
+attackButton.addEventListener("contextmenu",e=>e.preventDefault());
+attackButton.addEventListener("selectstart",e=>e.preventDefault());
+
+attackButton.addEventListener("pointerdown",e=>{
+  e.preventDefault();
+  attack();
+});
+
+/* KEYBOARD */
+addEventListener("keydown",e=>{
+  keys[e.key.toLowerCase()]=true;
+});
+
+addEventListener("keyup",e=>{
+  keys[e.key.toLowerCase()]=false;
+});
+
+/* MAIN UPDATE */
+function update(dt){
+  if(!playing||gameOver)return;
+
+  let dx=joy.x;
+  let dy=joy.y;
+
+  if(keys.a||keys.arrowleft)dx-=1;
+  if(keys.d||keys.arrowright)dx+=1;
+  if(keys.w||keys.arrowup)dy-=1;
+  if(keys.s||keys.arrowdown)dy+=1;
+
+  const len=Math.hypot(dx,dy)||1;
+
+  player.x+=dx/len*player.speed*dt;
+  player.y+=dy/len*player.speed*dt;
+
+  player.x=Math.max(18,Math.min(W-18,player.x));
+  player.y=Math.max(18,Math.min(H-18,player.y));
+
+  enemies.forEach(e=>updateMonster(e,dt));
+
+  spawnTimer+=dt;
+
+  if(enemies.length<8&&spawnTimer>1.2){
+    spawnEnemy();
+    spawnTimer=0;
+  }
+
+  player.hp=Math.min(player.maxHp,player.hp);
+
+  if(player.hp<=0){
+    player.hp=0;
+    gameOver=true;
+    document.getElementById("message").textContent="YOU DIED! RETURN TO LOBBY";
+  }
+
+  attackEffect=Math.max(0,attackEffect-dt);
+
+  updateHud();
 }
 
-pad.addEventListener("pointerup",release);
-pad.addEventListener("pointercancel",release);
-pad.addEventListener("lostpointercapture",release);
+/* MAIN RENDER */
+function render(){
+  if(!playing)return;
+
+  drawWorld();
+
+  enemies.forEach(drawEnemy);
+  drawPlayer();
+
+  if(attackEffect>0){
+    ctx.strokeStyle="#d9edff";
+    ctx.lineWidth=4;
+    ctx.beginPath();
+    ctx.arc(player.x,player.y,35+(0.18-attackEffect)*120,-1,1);
+    ctx.stroke();
+  }
+
+  if(gameOver){
+    ctx.fillStyle="#000a";
+    ctx.fillRect(0,0,W,H);
+
+    ctx.textAlign="center";
+    ctx.fillStyle="#ffcf88";
+    ctx.font="bold 30px Arial";
+    ctx.fillText("YOU DIED",W/2,H/2);
+
+    ctx.font="14px Arial";
+    ctx.fillText("RETURN TO LOBBY",W/2,H/2+30);
+  }
+}
+
+function loop(now){
+  const dt=Math.min((now-lastTime)/1000,.04);
+  lastTime=now;
+
+  update(dt);
+  render();
+
+  requestAnimationFrame(loop);
+}
+
+requestAnimationFrame(loop);
 
 addEventListener("resize",()=>{
- if(playing)resize();
+  if(playing)resize();
 });
 </script>
+
 </body>
 </html>
