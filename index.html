@@ -1,0 +1,266 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DUNGEON SURVIVAL</title>
+<style>
+* { box-sizing:border-box; touch-action:none; }
+body {
+  margin:0; overflow:hidden;
+  background:#080d12; color:white;
+  font-family:Arial,sans-serif;
+}
+canvas { display:block; width:100vw; height:100vh; }
+#hud {
+ position:absolute;top:12px;left:12px;
+ background:#101923dd;padding:12px;
+ border:1px solid #536879;border-radius:10px;
+ min-width:180px;
+}
+#title {color:#e8b85c;font-weight:bold;font-size:19px}
+#hpbar {height:10px;background:#422; margin-top:8px}
+#hp {height:100%;width:100%;background:#e43d45}
+#controls {
+ position:absolute;bottom:22px;left:20px;right:20px;
+ display:flex;justify-content:space-between;align-items:end;
+}
+.pad {
+ width:125px;height:125px;border-radius:50%;
+ background:#ffffff20;border:2px solid #ffffff66;
+ position:relative;
+}
+#stick {
+ width:45px;height:45px;border-radius:50%;
+ background:#d7e5f5aa;position:absolute;
+ left:38px;top:38px;
+}
+button {
+ border:2px solid #ffffff88;
+ border-radius:50%;color:white;
+ background:#263e58dd;font-weight:bold;
+ width:75px;height:75px;font-size:13px;
+}
+#attack {background:#a52e35dd;width:85px;height:85px}
+#message {
+ position:absolute;top:115px;left:50%;
+ transform:translateX(-50%);
+ color:#ffdc83;font-weight:bold;
+}
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<div id="hud">
+ <div id="title">⚔ DUNGEON SURVIVAL</div>
+ <div id="stats">LEVEL 1 | XP 0</div>
+ <div>HP: <span id="health">100</span>/100</div>
+ <div id="hpbar"><div id="hp"></div></div>
+ <div>MONSTERS: <span id="count">0</span></div>
+ <div>SCORE: <span id="score">0</span></div>
+</div>
+
+<div id="message">SURVIVE THE DUNGEON!</div>
+
+<div id="controls">
+ <div class="pad" id="pad"><div id="stick"></div></div>
+ <button id="attack">⚔<br>ATTACK</button>
+</div>
+
+<script>
+const canvas=document.getElementById("game");
+const ctx=canvas.getContext("2d");
+
+let W,H;
+function resize(){
+ W=canvas.width=innerWidth;
+ H=canvas.height=innerHeight;
+}
+addEventListener("resize",resize);
+resize();
+
+const player={
+ x:0,y:0,r:17,hp:100,
+ speed:3,level:1,xp:0,score:0
+};
+
+let enemies=[];
+let keys={};
+let joy={x:0,y:0};
+let lastAttack=0;
+let gameOver=false;
+
+function spawnEnemy(){
+ enemies.push({
+  x:Math.random()*W,
+  y:Math.random()*H,
+  r:15,hp:2,
+  speed:0.65+Math.random()*0.5
+ });
+}
+for(let i=0;i<7;i++)spawnEnemy();
+
+function drawWorld(){
+ ctx.fillStyle="#101c20";
+ ctx.fillRect(0,0,W,H);
+
+ ctx.strokeStyle="#253b36";
+ ctx.lineWidth=1;
+ for(let x=0;x<W;x+=48){
+  ctx.beginPath();ctx.moveTo(x,0);
+  ctx.lineTo(x,H);ctx.stroke();
+ }
+ for(let y=0;y<H;y+=48){
+  ctx.beginPath();ctx.moveTo(0,y);
+  ctx.lineTo(W,y);ctx.stroke();
+ }
+
+ // Dungeon stones
+ for(let i=0;i<35;i++){
+  let x=(i*137)%W,y=(i*83)%H;
+  ctx.fillStyle="#293735";
+  ctx.fillRect(x,y,25,15);
+ }
+}
+
+function drawPlayer(){
+ ctx.save();
+ ctx.translate(player.x,player.y);
+ ctx.fillStyle="#0008";
+ ctx.beginPath();ctx.ellipse(0,15,20,8,0,0,Math.PI*2);
+ ctx.fill();
+ ctx.fillStyle="#243f68";
+ ctx.beginPath();ctx.arc(0,0,player.r,0,Math.PI*2);
+ ctx.fill();
+ ctx.fillStyle="#e6d8c3";
+ ctx.beginPath();ctx.arc(0,-5,8,0,Math.PI*2);
+ ctx.fill();
+ ctx.strokeStyle="#d9dce5";
+ ctx.lineWidth=4;
+ ctx.beginPath();ctx.moveTo(9,2);ctx.lineTo(23,-17);
+ ctx.stroke();
+ ctx.restore();
+}
+
+function drawEnemy(e){
+ ctx.fillStyle="#0008";
+ ctx.beginPath();ctx.ellipse(e.x,e.y+12,17,7,0,0,Math.PI*2);
+ ctx.fill();
+ ctx.fillStyle="#a53c35";
+ ctx.beginPath();ctx.arc(e.x,e.y,e.r,0,Math.PI*2);
+ ctx.fill();
+ ctx.fillStyle="#ffe0a0";
+ ctx.fillRect(e.x-7,e.y-4,4,4);
+ ctx.fillRect(e.x+4,e.y-4,4,4);
+}
+
+function attack(){
+ if(gameOver)return;
+ let now=Date.now();
+ if(now-lastAttack<450)return;
+ lastAttack=now;
+
+ enemies=enemies.filter(e=>{
+  let d=Math.hypot(e.x-player.x,e.y-player.y);
+  if(d<75){
+   e.hp--;
+   if(e.hp<=0){
+    player.score+=10;
+    player.xp+=20;
+    if(player.xp>=100){
+     player.xp-=100;player.level++;
+    }
+    return false;
+   }
+  }
+  return true;
+ });
+}
+
+function update(){
+ if(gameOver)return;
+
+ let dx=joy.x,dy=joy.y;
+ if(keys.ArrowLeft||keys.a)dx-=1;
+ if(keys.ArrowRight||keys.d)dx+=1;
+ if(keys.ArrowUp||keys.w)dy-=1;
+ if(keys.ArrowDown||keys.s)dy+=1;
+
+ let length=Math.hypot(dx,dy)||1;
+ player.x+=dx/length*player.speed;
+ player.y+=dy/length*player.speed;
+ player.x=Math.max(20,Math.min(W-20,player.x));
+ player.y=Math.max(20,Math.min(H-20,player.y));
+
+ enemies.forEach(e=>{
+  let d=Math.hypot(player.x-e.x,player.y-e.y)||1;
+  e.x+=(player.x-e.x)/d*e.speed;
+  e.y+=(player.y-e.y)/d*e.speed;
+  if(d<player.r+e.r){
+   player.hp-=0.08;
+  }
+ });
+
+ if(player.hp<=0){
+  player.hp=0;gameOver=true;
+  document.getElementById("message").textContent="YOU DIED - REFRESH TO RESTART";
+ }
+
+ if(enemies.length<7 && Math.random()<0.008)spawnEnemy();
+
+ document.getElementById("health").textContent=Math.ceil(player.hp);
+ document.getElementById("hp").style.width=player.hp+"%";
+ document.getElementById("count").textContent=enemies.length;
+ document.getElementById("score").textContent=player.score;
+ document.getElementById("stats").textContent=
+ "LEVEL "+player.level+" | XP "+player.xp;
+}
+
+function render(){
+ drawWorld();
+ enemies.forEach(drawEnemy);
+ drawPlayer();
+}
+
+function loop(){
+ update();render();
+ requestAnimationFrame(loop);
+}
+player.x=W/2;player.y=H/2;
+loop();
+
+addEventListener("keydown",e=>keys[e.key]=true);
+addEventListener("keyup",e=>keys[e.key]=false);
+
+document.getElementById("attack").addEventListener("pointerdown",attack);
+
+const pad=document.getElementById("pad");
+const stick=document.getElementById("stick");
+let active=false;
+
+pad.addEventListener("pointerdown",e=>{
+ active=true;pad.setPointerCapture(e.pointerId);
+});
+pad.addEventListener("pointermove",e=>{
+ if(!active)return;
+ let r=pad.getBoundingClientRect();
+ let x=e.clientX-(r.left+r.width/2);
+ let y=e.clientY-(r.top+r.height/2);
+ let max=42;
+ let d=Math.hypot(x,y)||1;
+ if(d>max){x=x/d*max;y=y/d*max;}
+ joy.x=x/max;joy.y=y/max;
+ stick.style.left=(38+x)+"px";
+ stick.style.top=(38+y)+"px";
+});
+function release(){
+ active=false;joy.x=0;joy.y=0;
+ stick.style.left="38px";stick.style.top="38px";
+}
+pad.addEventListener("pointerup",release);
+pad.addEventListener("pointercancel",release);
+</script>
+</body>
+</html>
