@@ -1,232 +1,274 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>DUNGEON SURVIVAL V1</title>
 
 <style>
-*{box-sizing:border-box;touch-action:manipulation}
-body{margin:0;background:#080b12;color:white;font-family:Arial,sans-serif;overflow:hidden}
-button{font-family:inherit;cursor:pointer;color:white}
-.hidden{display:none!important}
-
-/* DEVELOPER INTRO */
+*{
+ box-sizing:border-box;
+ -webkit-tap-highlight-color:transparent;
+ -webkit-user-select:none;
+ user-select:none;
+}
+html,body{
+ margin:0;width:100%;height:100%;overflow:hidden;
+ background:#080d12;color:white;
+ font-family:Arial,sans-serif;
+ touch-action:none;
+}
+button{
+ color:white;font-family:Arial,sans-serif;
+ cursor:pointer;touch-action:none;
+ user-select:none;-webkit-user-select:none;
+ -webkit-touch-callout:none;
+}
 #intro{
-position:fixed;inset:0;z-index:100;
-background:radial-gradient(ellipse at center,#182338,#05070d 75%);
-display:flex;align-items:center;justify-content:center;
-flex-direction:column;overflow:hidden;
-animation:introFade 4.5s forwards;
+ position:fixed;inset:0;z-index:100;
+ background:radial-gradient(ellipse,#182338,#05070d 75%);
+ display:flex;align-items:center;justify-content:center;
+ flex-direction:column;overflow:hidden;
 }
 .dev{
-font-size:clamp(40px,10vw,85px);
-font-weight:1000;letter-spacing:8px;
-color:#f8df9a;
-position:relative;
-text-shadow:0 0 12px #d69a36,0 0 35px #d69a36;
-animation:devAppear 1.2s ease-out both;
+ font-size:clamp(40px,10vw,85px);
+ font-weight:1000;letter-spacing:8px;
+ color:#f8df9a;position:relative;
+ text-shadow:0 0 12px #d69a36,0 0 35px #d69a36;
+ animation:appear 1.2s ease-out both;
 }
 .dev:after{
-content:"";position:absolute;top:-30%;left:-80%;
-width:35%;height:170%;
-background:linear-gradient(90deg,transparent,#fff8c8,transparent);
-transform:skewX(-25deg);
-animation:sweep 1.6s 1s ease-in-out infinite;
+ content:"";position:absolute;top:-30%;left:-80%;
+ width:35%;height:170%;
+ background:linear-gradient(90deg,transparent,#fff8c8,transparent);
+ transform:skewX(-25deg);
+ animation:sweep 1.6s 1s ease-in-out infinite;
 }
 @keyframes sweep{to{left:150%}}
-@keyframes devAppear{
-from{opacity:0;transform:scale(.5);filter:blur(12px)}
-to{opacity:1;transform:scale(1);filter:blur(0)}
-}
-@keyframes introFade{
-0%,78%{opacity:1;visibility:visible}
-100%{opacity:0;visibility:hidden;pointer-events:none}
+@keyframes appear{
+ from{opacity:0;transform:scale(.5);filter:blur(12px)}
+ to{opacity:1;transform:scale(1);filter:blur(0)}
 }
 .introSub{color:#d4b875;letter-spacing:5px;font-size:12px;margin-top:18px}
 .introLine{width:180px;height:2px;background:#4b3920;margin-top:35px;overflow:hidden}
-.introLine:after{content:"";display:block;width:50%;height:100%;background:#ffe5a0;animation:load 2s infinite}
-@keyframes load{from{transform:translateX(-100%)}to{transform:translateX(300%)}}
+.introLine:after{
+ content:"";display:block;width:50%;height:100%;
+ background:#ffe5a0;animation:load 2s infinite;
+}
+@keyframes load{to{transform:translateX(300%)}}
 
-/* LOBBY */
 #lobby{
-position:absolute;inset:0;overflow:hidden;
-background:linear-gradient(#101b31 0%,#34415a 48%,#171b25 100%);
+ position:absolute;inset:0;overflow:hidden;
+ background:linear-gradient(#101b31,#34415a 48%,#171b25);
 }
 .skyGlow{
-position:absolute;width:70vw;height:70vw;max-height:500px;
-border-radius:50%;background:#c68d4540;
-filter:blur(60px);top:5%;left:15%;
+ position:absolute;width:70vw;height:70vw;
+ border-radius:50%;background:#c68d4540;
+ filter:blur(60px);top:5%;left:15%;
 }
 .moon{
-position:absolute;top:13%;left:48%;width:75px;height:75px;
-border-radius:50%;background:#f5dca3;
-box-shadow:0 0 50px #e4bb69;
+ position:absolute;top:13%;left:48%;width:75px;height:75px;
+ border-radius:50%;background:#f5dca3;
+ box-shadow:0 0 50px #e4bb69;
 }
 .mountain{
-position:absolute;bottom:24%;width:0;height:0;
-border-left:35vw solid transparent;border-right:35vw solid transparent;
-border-bottom:40vh solid #1a2934;
+ position:absolute;bottom:24%;width:0;height:0;
+ border-left:35vw solid transparent;
+ border-right:35vw solid transparent;
+ border-bottom:40vh solid #1a2934;
 }
 .m1{left:-25%;border-bottom-color:#253746}
 .m2{right:-25%;border-bottom-color:#172632;transform:scale(1.2)}
 .castle{
-position:absolute;bottom:23%;left:50%;transform:translateX(-50%);
-width:220px;height:160px;background:#28313c;
-border:3px solid #647080;
-box-shadow:0 0 30px #0008;
+ position:absolute;bottom:23%;left:50%;
+ transform:translateX(-50%);width:220px;height:160px;
+ background:#28313c;border:3px solid #647080;
+ box-shadow:0 0 30px #0008;
 }
 .castle:before{
-content:"";position:absolute;left:70px;top:-65px;
-width:75px;height:65px;background:#343d4c;
-clip-path:polygon(50% 0,100% 100%,0 100%);
+ content:"";position:absolute;left:70px;top:-65px;
+ width:75px;height:65px;background:#343d4c;
+ clip-path:polygon(50% 0,100% 100%,0 100%);
 }
 .tower{
-position:absolute;bottom:100%;width:48px;height:95px;
-background:#384453;border:3px solid #718093;
+ position:absolute;bottom:100%;width:48px;height:95px;
+ background:#384453;border:3px solid #718093;
 }
 .tower:before{
-content:"";position:absolute;top:-30px;left:-4px;
-border-left:25px solid transparent;border-right:25px solid transparent;
-border-bottom:32px solid #596579;
+ content:"";position:absolute;top:-30px;left:-4px;
+ border-left:25px solid transparent;
+ border-right:25px solid transparent;
+ border-bottom:32px solid #596579;
 }
 .tower.left{left:-25px}
 .tower.right{right:-25px}
 .castleDoor{
-position:absolute;bottom:0;left:85px;width:50px;height:75px;
-background:#11151e;border:3px solid #927343;border-radius:30px 30px 0 0;
+ position:absolute;bottom:0;left:85px;width:50px;height:75px;
+ background:#11151e;border:3px solid #927343;
+ border-radius:30px 30px 0 0;
 }
 .window{
-position:absolute;top:35px;width:15px;height:25px;
-background:#ffc967;box-shadow:0 0 14px #ffc967;
+ position:absolute;top:35px;width:15px;height:25px;
+ background:#ffc967;box-shadow:0 0 14px #ffc967;
 }
 .w1{left:35px}.w2{right:35px}
 .ground{
-position:absolute;bottom:0;width:100%;height:29%;
-background:linear-gradient(#29313a,#10151c);
-border-top:3px solid #6e6248;
+ position:absolute;bottom:0;width:100%;height:29%;
+ background:linear-gradient(#29313a,#10151c);
+ border-top:3px solid #6e6248;
 }
 .path{
-position:absolute;bottom:0;left:50%;transform:translateX(-50%);
-width:42%;height:30%;background:linear-gradient(90deg,#24272c,#4a4135,#24272c);
-clip-path:polygon(35% 0,65% 0,100% 100%,0 100%);
+ position:absolute;bottom:0;left:50%;
+ transform:translateX(-50%);width:42%;height:30%;
+ background:linear-gradient(90deg,#24272c,#4a4135,#24272c);
+ clip-path:polygon(35% 0,65% 0,100% 100%,0 100%);
 }
 .hero{
-position:absolute;z-index:3;bottom:18%;left:50%;
-transform:translateX(-50%);
-width:100px;height:190px;
-animation:idle 2.8s ease-in-out infinite;
+ position:absolute;z-index:3;bottom:18%;left:50%;
+ transform:translateX(-50%);width:100px;height:190px;
+ animation:idle 2.8s ease-in-out infinite;
 }
 @keyframes idle{50%{transform:translate(-50%,-7px)}}
 .heroShadow{
-position:absolute;bottom:0;left:5px;width:90px;height:17px;
-border-radius:50%;background:#0009;filter:blur(5px);
+ position:absolute;bottom:0;left:5px;width:90px;height:17px;
+ border-radius:50%;background:#0009;filter:blur(5px);
 }
 .heroBody{
-position:absolute;bottom:30px;left:24px;
-width:52px;height:85px;background:linear-gradient(90deg,#26364e,#58708a,#202e45);
-border:3px solid #9a8259;border-radius:15px 15px 9px 9px;
+ position:absolute;bottom:30px;left:24px;
+ width:52px;height:85px;
+ background:linear-gradient(90deg,#26364e,#58708a,#202e45);
+ border:3px solid #9a8259;border-radius:15px 15px 9px 9px;
 }
 .heroHead{
-position:absolute;top:22px;left:32px;
-width:36px;height:43px;background:#d5ad87;
-border-radius:45% 45% 40% 40%;
-border:3px solid #453a32;
+ position:absolute;top:22px;left:32px;width:36px;height:43px;
+ background:#d5ad87;border-radius:45% 45% 40% 40%;
+ border:3px solid #453a32;
 }
 .heroHair{
-position:absolute;top:17px;left:29px;width:42px;height:22px;
-background:#30251f;border-radius:50% 50% 20% 20%;
+ position:absolute;top:17px;left:29px;width:42px;height:22px;
+ background:#30251f;border-radius:50% 50% 20% 20%;
 }
 .heroCape{
-position:absolute;bottom:25px;left:12px;
-width:76px;height:100px;background:linear-gradient(90deg,#561f2b,#963c43,#421923);
-clip-path:polygon(20% 0,80% 0,100% 100%,0 100%);
-z-index:-1;
+ position:absolute;bottom:25px;left:12px;width:76px;height:100px;
+ background:linear-gradient(90deg,#561f2b,#963c43,#421923);
+ clip-path:polygon(20% 0,80% 0,100% 100%,0 100%);
+ z-index:-1;
 }
 .heroSword{
-position:absolute;right:0;top:65px;width:7px;height:95px;
-background:linear-gradient(90deg,#a9b8c8,#fff,#71859c);
-transform:rotate(-25deg);border-radius:4px;
-box-shadow:0 0 10px #b9d7ff;
+ position:absolute;right:0;top:65px;width:7px;height:95px;
+ background:linear-gradient(90deg,#a9b8c8,#fff,#71859c);
+ transform:rotate(-25deg);border-radius:4px;
+ box-shadow:0 0 10px #b9d7ff;
 }
 .heroSword:after{
-content:"";position:absolute;top:30px;left:-9px;width:25px;height:5px;background:#c99a45;
+ content:"";position:absolute;top:30px;left:-9px;
+ width:25px;height:5px;background:#c99a45;
 }
 .topbar{
-position:absolute;z-index:10;top:0;left:0;right:0;
-padding:12px 16px;display:flex;justify-content:space-between;
-align-items:center;background:linear-gradient(#070b14dd,transparent);
+ position:absolute;z-index:10;top:0;left:0;right:0;
+ padding:12px 16px;display:flex;
+ justify-content:space-between;align-items:center;
+ background:linear-gradient(#070b14dd,transparent);
 }
-.brand{font-weight:1000;color:#f3cb7b;font-size:16px;letter-spacing:1px}
-.currency{background:#111b29dd;border:1px solid #746044;padding:8px 12px;border-radius:8px;color:#f7d58b;font-size:12px}
+.brand{font-weight:1000;color:#f3cb7b;font-size:16px}
+.currency{
+ background:#111b29dd;border:1px solid #746044;
+ padding:8px 12px;border-radius:8px;color:#f7d58b;font-size:12px;
+}
 .profile{
-position:absolute;z-index:8;top:70px;left:12px;
-background:#101a28eF;border:1px solid #80683f;
-padding:10px;border-radius:10px;min-width:145px;
+ position:absolute;z-index:8;top:70px;left:12px;
+ background:#101a28ee;border:1px solid #80683f;
+ padding:10px;border-radius:10px;min-width:145px;
 }
 .profile b{color:#f2ce80}
 .profile small{display:block;color:#b6c1d0;margin-top:6px}
 .levelbar{height:5px;background:#333;margin-top:8px}
 .levelbar span{display:block;width:35%;height:100%;background:#e4b65b}
 .menu{
-position:absolute;z-index:8;right:12px;top:75px;
-display:flex;flex-direction:column;gap:8px;
+ position:absolute;z-index:8;right:12px;top:75px;
+ display:flex;flex-direction:column;gap:8px;
 }
 .menu button{
-background:linear-gradient(100deg,#182638ed,#35465b);
-border:1px solid #a68b59;border-radius:7px;
-padding:10px 15px;text-align:left;min-width:125px;
-font-weight:bold;font-size:12px;
+ background:linear-gradient(100deg,#182638ed,#35465b);
+ border:1px solid #a68b59;border-radius:7px;
+ padding:10px 15px;text-align:left;min-width:125px;
+ font-weight:bold;font-size:12px;
 }
-.menu button:active,.play:active{transform:scale(.96)}
 .play{
-position:absolute;z-index:10;bottom:22px;left:50%;
-transform:translateX(-50%);
-width:190px;padding:15px;
-background:linear-gradient(#f4d28b,#a96a2d);
-color:#25180d;border:2px solid #ffe8ad;
-border-radius:8px;font-size:20px;font-weight:1000;
-box-shadow:0 0 25px #d79c4c88;
+ position:absolute;z-index:10;bottom:22px;left:50%;
+ transform:translateX(-50%);width:190px;padding:15px;
+ background:linear-gradient(#f4d28b,#a96a2d);
+ color:#25180d;border:2px solid #ffe8ad;
+ border-radius:8px;font-size:20px;font-weight:1000;
+ box-shadow:0 0 25px #d79c4c88;
 }
 .play small{display:block;font-size:9px;letter-spacing:2px;margin-top:3px}
 .footer{position:absolute;bottom:8px;left:12px;color:#a9b2bd;font-size:9px}
 
-/* MENU PANEL */
 #panel{
-position:absolute;z-index:30;inset:0;
-background:#050912eF;display:flex;align-items:center;justify-content:center;
-padding:20px;
+ position:absolute;z-index:30;inset:0;
+ background:#050912ef;display:flex;
+ align-items:center;justify-content:center;padding:20px;
 }
 .panelBox{
-width:min(420px,100%);background:linear-gradient(145deg,#26364b,#111a28);
-border:2px solid #a98b54;border-radius:12px;padding:22px;
-box-shadow:0 0 40px #000;
+ width:min(420px,100%);
+ background:linear-gradient(145deg,#26364b,#111a28);
+ border:2px solid #a98b54;border-radius:12px;
+ padding:22px;box-shadow:0 0 40px #000;
 }
 .panelBox h2{color:#f1ca7e;margin-top:0}
 .panelBox p{color:#c2ccda;line-height:1.6}
 .close{
-background:#8b3438;border:1px solid #e4a4a4;
-padding:9px 20px;border-radius:6px;
+ background:#8b3438;border:1px solid #e4a4a4;
+ padding:9px 20px;border-radius:6px;
 }
+.hidden{display:none!important}
 
-/* DUNGEON */
-#gameScreen{position:absolute;inset:0;background:#101c20;display:none}
-#game{width:100%;height:100%;display:block}
+#gameScreen{
+ position:absolute;inset:0;background:#101c20;display:none;
+}
+#game{width:100%;height:100%;display:block;touch-action:none}
 #hud{
-position:absolute;top:10px;left:10px;
-background:#101923dd;padding:10px;border:1px solid #536879;
-border-radius:9px;min-width:170px;font-size:12px;
+ position:absolute;top:10px;left:10px;
+ background:#101923dd;padding:10px;
+ border:1px solid #536879;border-radius:9px;
+ min-width:170px;font-size:12px;pointer-events:none;
 }
 #title{color:#e8b85c;font-weight:bold;font-size:15px}
 #hpbar{height:8px;background:#422;margin-top:5px}
 #hp{height:100%;width:100%;background:#e43d45}
-#message{position:absolute;top:100px;left:50%;transform:translateX(-50%);color:#ffdc83;font-weight:bold;text-align:center;white-space:nowrap}
-#controls{position:absolute;bottom:20px;left:20px;right:20px;display:flex;justify-content:space-between;align-items:end}
-.pad{width:120px;height:120px;border-radius:50%;background:#ffffff20;border:2px solid #ffffff66;position:relative}
-#stick{width:44px;height:44px;border-radius:50%;background:#d7e5f5aa;position:absolute;left:36px;top:36px}
-#attack{border:2px solid #ffffff88;border-radius:50%;color:white;background:#a52e35dd;width:85px;height:85px;font-weight:bold}
-#exit{position:absolute;top:10px;right:10px;background:#293c52;border:1px solid #aaa;padding:8px;border-radius:6px}
+#message{
+ position:absolute;top:100px;left:50%;
+ transform:translateX(-50%);color:#ffdc83;
+ font-weight:bold;text-align:center;white-space:nowrap;
+ pointer-events:none;
+}
+#controls{
+ position:absolute;bottom:20px;left:20px;right:20px;
+ display:flex;justify-content:space-between;align-items:end;
+ pointer-events:none;
+}
+.pad{
+ width:120px;height:120px;border-radius:50%;
+ background:#ffffff20;border:2px solid #ffffff66;
+ position:relative;touch-action:none;pointer-events:auto;
+}
+#stick{
+ width:44px;height:44px;border-radius:50%;
+ background:#d7e5f5aa;position:absolute;
+ left:36px;top:36px;pointer-events:none;
+}
+#attack{
+ border:2px solid #ffffff88;border-radius:50%;
+ color:white;background:#a52e35dd;width:85px;height:85px;
+ font-weight:bold;pointer-events:auto;touch-action:none;
+}
+#exit{
+ position:absolute;top:10px;right:10px;
+ background:#293c52;border:1px solid #aaa;
+ padding:8px;border-radius:6px;
+}
 </style>
 </head>
 
@@ -313,12 +355,62 @@ border-radius:9px;min-width:170px;font-size:12px;
 </div>
 
 <script>
+/* AUDIO ENGINE */
+let audioCtx=null;
+
+function initAudio(){
+ if(!audioCtx){
+  const AudioContext=window.AudioContext||window.webkitAudioContext;
+  if(AudioContext)audioCtx=new AudioContext();
+ }
+ if(audioCtx&&audioCtx.state==="suspended")audioCtx.resume();
+}
+
+function tone(freq,duration,type,volume,slide){
+ if(!audioCtx)return;
+ const osc=audioCtx.createOscillator();
+ const gain=audioCtx.createGain();
+ const now=audioCtx.currentTime;
+ osc.type=type;
+ osc.frequency.setValueAtTime(freq,now);
+ if(slide)osc.frequency.exponentialRampToValueAtTime(slide,now+duration);
+ gain.gain.setValueAtTime(volume,now);
+ gain.gain.exponentialRampToValueAtTime(.001,now+duration);
+ osc.connect(gain);
+ gain.connect(audioCtx.destination);
+ osc.start(now);
+ osc.stop(now+duration);
+}
+
+function playTouch(){
+ initAudio();
+ tone(650,.055,"sine",.045,850);
+}
+function playMenu(){
+ initAudio();
+ tone(520,.08,"sine",.05,720);
+ setTimeout(()=>tone(780,.09,"sine",.035,900),55);
+}
+function playAttack(){
+ initAudio();
+ tone(230,.18,"sawtooth",.065,75);
+ setTimeout(()=>tone(700,.08,"triangle",.035,180),35);
+}
+function playStart(){
+ initAudio();
+ tone(440,.12,"triangle",.06,660);
+ setTimeout(()=>tone(660,.18,"triangle",.05,990),100);
+}
+function playDamage(){
+ tone(130,.12,"square",.035,65);
+}
+
 /* INTRO */
 setTimeout(()=>{
  document.getElementById("intro").style.display="none";
 },4500);
 
-/* LOBBY MENUS */
+/* MENU */
 const panelInfo={
  CHARACTER:"Your Warrior is ready for battle. Character equipment and appearance upgrades will be added in future V1 updates.",
  INVENTORY:"Your inventory is currently empty. Weapons, armor, materials and treasures will appear here.",
@@ -326,53 +418,82 @@ const panelInfo={
  SHOP:"Visit the shop to prepare for your adventure. Equipment and item trading will be added.",
  MISSIONS:"Daily missions and dungeon challenges will be added to your adventure."
 };
+
 function openPanel(name){
+ playMenu();
  document.getElementById("panelTitle").textContent=name;
  document.getElementById("panelText").textContent=panelInfo[name];
  document.getElementById("panel").classList.remove("hidden");
 }
 function closePanel(){
+ playTouch();
  document.getElementById("panel").classList.add("hidden");
 }
 
-/* DUNGEON GAME */
+/* GAME */
 const canvas=document.getElementById("game");
 const ctx=canvas.getContext("2d");
 let W=0,H=0;
+
 function resize(){
  const rect=canvas.getBoundingClientRect();
- W=canvas.width=rect.width;
- H=canvas.height=rect.height;
+ W=canvas.width=Math.max(1,rect.width);
+ H=canvas.height=Math.max(1,rect.height);
 }
+
 const player={x:0,y:0,r:17,hp:100,speed:3,level:1,xp:0,score:0};
-let enemies=[],joy={x:0,y:0},keys={},lastAttack=0;
-let gameOver=false,playing=false,frame=0;
+let enemies=[];
+let joy={x:0,y:0};
+let keys={};
+let lastAttack=0;
+let gameOver=false;
+let playing=false;
 
 function spawnEnemy(){
  enemies.push({
-  x:Math.random()*W,y:Math.random()*H,
-  r:15,hp:2,speed:.65+Math.random()*.5
+  x:Math.random()*W,
+  y:Math.random()*H,
+  r:15,hp:2,
+  speed:.65+Math.random()*.5
  });
 }
+
 function startGame(){
+ initAudio();
+ playStart();
  document.getElementById("lobby").style.display="none";
  document.getElementById("gameScreen").style.display="block";
  resize();
- player.x=W/2;player.y=H/2;
- player.hp=100;player.xp=0;player.score=0;player.level=1;
- enemies=[];for(let i=0;i<7;i++)spawnEnemy();
- gameOver=false;playing=true;
+
+ player.x=W/2;
+ player.y=H/2;
+ player.hp=100;
+ player.xp=0;
+ player.score=0;
+ player.level=1;
+
+ enemies=[];
+ for(let i=0;i<7;i++)spawnEnemy();
+
+ gameOver=false;
+ playing=true;
  document.getElementById("message").textContent="SURVIVE THE DUNGEON!";
 }
+
 function backLobby(){
+ playMenu();
  playing=false;
  document.getElementById("gameScreen").style.display="none";
  document.getElementById("lobby").style.display="block";
  release();
 }
+
 function drawWorld(){
- ctx.fillStyle="#101c20";ctx.fillRect(0,0,W,H);
- ctx.strokeStyle="#253b36";ctx.lineWidth=1;
+ ctx.fillStyle="#101c20";
+ ctx.fillRect(0,0,W,H);
+ ctx.strokeStyle="#253b36";
+ ctx.lineWidth=1;
+
  for(let x=0;x<W;x+=48){
   ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();
  }
@@ -380,112 +501,207 @@ function drawWorld(){
   ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();
  }
  for(let i=0;i<35;i++){
-  let x=(i*137)%W,y=(i*83)%H;
-  ctx.fillStyle="#293735";ctx.fillRect(x,y,25,15);
+  const x=(i*137)%W;
+  const y=(i*83)%H;
+  ctx.fillStyle="#293735";
+  ctx.fillRect(x,y,25,15);
  }
 }
+
 function drawPlayer(){
- ctx.save();ctx.translate(player.x,player.y);
- ctx.fillStyle="#0008";ctx.beginPath();
- ctx.ellipse(0,15,20,8,0,0,Math.PI*2);ctx.fill();
- ctx.fillStyle="#243f68";ctx.beginPath();
- ctx.arc(0,0,player.r,0,Math.PI*2);ctx.fill();
- ctx.fillStyle="#e6d8c3";ctx.beginPath();
- ctx.arc(0,-5,8,0,Math.PI*2);ctx.fill();
- ctx.strokeStyle="#d9dce5";ctx.lineWidth=4;
- ctx.beginPath();ctx.moveTo(9,2);ctx.lineTo(23,-17);ctx.stroke();
+ ctx.save();
+ ctx.translate(player.x,player.y);
+ ctx.fillStyle="#0008";
+ ctx.beginPath();
+ ctx.ellipse(0,15,20,8,0,0,Math.PI*2);
+ ctx.fill();
+ ctx.fillStyle="#243f68";
+ ctx.beginPath();
+ ctx.arc(0,0,player.r,0,Math.PI*2);
+ ctx.fill();
+ ctx.fillStyle="#e6d8c3";
+ ctx.beginPath();
+ ctx.arc(0,-5,8,0,Math.PI*2);
+ ctx.fill();
+ ctx.strokeStyle="#d9dce5";
+ ctx.lineWidth=4;
+ ctx.beginPath();
+ ctx.moveTo(9,2);
+ ctx.lineTo(23,-17);
+ ctx.stroke();
  ctx.restore();
 }
+
 function drawEnemy(e){
- ctx.fillStyle="#0008";ctx.beginPath();
- ctx.ellipse(e.x,e.y+12,17,7,0,0,Math.PI*2);ctx.fill();
- ctx.fillStyle="#a53c35";ctx.beginPath();
- ctx.arc(e.x,e.y,e.r,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle="#0008";
+ ctx.beginPath();
+ ctx.ellipse(e.x,e.y+12,17,7,0,0,Math.PI*2);
+ ctx.fill();
+ ctx.fillStyle="#a53c35";
+ ctx.beginPath();
+ ctx.arc(e.x,e.y,e.r,0,Math.PI*2);
+ ctx.fill();
  ctx.fillStyle="#ffe0a0";
- ctx.fillRect(e.x-7,e.y-4,4,4);ctx.fillRect(e.x+4,e.y-4,4,4);
+ ctx.fillRect(e.x-7,e.y-4,4,4);
+ ctx.fillRect(e.x+4,e.y-4,4,4);
 }
+
 function attack(){
  if(!playing||gameOver)return;
- let now=Date.now();if(now-lastAttack<450)return;
+ const now=Date.now();
+ if(now-lastAttack<450)return;
  lastAttack=now;
+ playAttack();
+
  enemies=enemies.filter(e=>{
-  let d=Math.hypot(e.x-player.x,e.y-player.y);
+  const d=Math.hypot(e.x-player.x,e.y-player.y);
   if(d<75){
    e.hp--;
    if(e.hp<=0){
-    player.score+=10;player.xp+=20;
-    if(player.xp>=100){player.xp-=100;player.level++}
+    player.score+=10;
+    player.xp+=20;
+    if(player.xp>=100){
+     player.xp-=100;
+     player.level++;
+    }
     return false;
    }
   }
   return true;
  });
 }
+
 function update(){
  if(!playing||gameOver)return;
- frame++;
- let dx=joy.x,dy=joy.y;
+
+ let dx=joy.x;
+ let dy=joy.y;
+
  if(keys.ArrowLeft||keys.a)dx--;
  if(keys.ArrowRight||keys.d)dx++;
  if(keys.ArrowUp||keys.w)dy--;
  if(keys.ArrowDown||keys.s)dy++;
- let len=Math.hypot(dx,dy)||1;
+
+ const len=Math.hypot(dx,dy)||1;
  player.x+=dx/len*player.speed;
  player.y+=dy/len*player.speed;
+
  player.x=Math.max(20,Math.min(W-20,player.x));
  player.y=Math.max(20,Math.min(H-20,player.y));
+
  enemies.forEach(e=>{
-  let d=Math.hypot(player.x-e.x,player.y-e.y)||1;
+  const d=Math.hypot(player.x-e.x,player.y-e.y)||1;
   e.x+=(player.x-e.x)/d*e.speed;
   e.y+=(player.y-e.y)/d*e.speed;
+
   if(d<player.r+e.r)player.hp-=.08;
  });
+
  if(player.hp<=0){
-  player.hp=0;gameOver=true;
+  player.hp=0;
+  gameOver=true;
   document.getElementById("message").textContent="YOU DIED - RETURN TO LOBBY";
  }
+
  if(enemies.length<7&&Math.random()<.008)spawnEnemy();
+
  document.getElementById("health").textContent=Math.ceil(player.hp);
  document.getElementById("hp").style.width=player.hp+"%";
  document.getElementById("count").textContent=enemies.length;
  document.getElementById("score").textContent=player.score;
  document.getElementById("stats").textContent="LEVEL "+player.level+" | XP "+player.xp;
 }
+
 function render(){
  if(!playing)return;
- drawWorld();enemies.forEach(drawEnemy);drawPlayer();
+ drawWorld();
+ enemies.forEach(drawEnemy);
+ drawPlayer();
 }
-function loop(){update();render();requestAnimationFrame(loop)}
+
+function loop(){
+ update();
+ render();
+ requestAnimationFrame(loop);
+}
 loop();
 
-/* CONTROLS */
-addEventListener("keydown",e=>keys[e.key]=true);
-addEventListener("keyup",e=>keys[e.key]=false);
-document.getElementById("attack").addEventListener("pointerdown",attack);
+/* KEYBOARD */
+addEventListener("keydown",e=>{
+ keys[e.key]=true;
+});
+addEventListener("keyup",e=>{
+ keys[e.key]=false;
+});
+
+/* ATTACK BUTTON: PREVENT LONG-PRESS MENU */
+const attackButton=document.getElementById("attack");
+
+attackButton.addEventListener("contextmenu",e=>e.preventDefault());
+attackButton.addEventListener("selectstart",e=>e.preventDefault());
+attackButton.addEventListener("pointerdown",e=>{
+ e.preventDefault();
+ attack();
+});
+
+/* JOYSTICK */
 const pad=document.getElementById("pad");
 const stick=document.getElementById("stick");
-let active=false;
-pad.addEventListener("pointerdown",e=>{
- active=true;pad.setPointerCapture(e.pointerId);
-});
-pad.addEventListener("pointermove",e=>{
- if(!active)return;
- let r=pad.getBoundingClientRect();
- let x=e.clientX-(r.left+r.width/2);
- let y=e.clientY-(r.top+r.height/2);
- let max=38,d=Math.hypot(x,y)||1;
- if(d>max){x=x/d*max;y=y/d*max}
- joy.x=x/max;joy.y=y/max;
+let activePointer=null;
+
+function moveJoystick(e){
+ const rect=pad.getBoundingClientRect();
+ let x=e.clientX-(rect.left+rect.width/2);
+ let y=e.clientY-(rect.top+rect.height/2);
+ const max=38;
+ const distance=Math.hypot(x,y)||1;
+
+ if(distance>max){
+  x=x/distance*max;
+  y=y/distance*max;
+ }
+
+ joy.x=x/max;
+ joy.y=y/max;
+
  stick.style.left=(36+x)+"px";
  stick.style.top=(36+y)+"px";
-});
-function release(){
- active=false;joy.x=0;joy.y=0;
- stick.style.left="36px";stick.style.top="36px";
 }
+
+pad.addEventListener("contextmenu",e=>e.preventDefault());
+pad.addEventListener("pointerdown",e=>{
+ e.preventDefault();
+ initAudio();
+
+ if(activePointer!==null)return;
+ activePointer=e.pointerId;
+
+ try{pad.setPointerCapture(e.pointerId)}catch(err){}
+ moveJoystick(e);
+});
+
+pad.addEventListener("pointermove",e=>{
+ if(e.pointerId!==activePointer)return;
+ e.preventDefault();
+ moveJoystick(e);
+});
+
+function release(e){
+ if(e&&activePointer!==null&&e.pointerId!==activePointer)return;
+ activePointer=null;
+ joy.x=0;
+ joy.y=0;
+ stick.style.left="36px";
+ stick.style.top="36px";
+}
+
 pad.addEventListener("pointerup",release);
 pad.addEventListener("pointercancel",release);
-addEventListener("resize",()=>{if(playing)resize()});
+pad.addEventListener("lostpointercapture",release);
+
+addEventListener("resize",()=>{
+ if(playing)resize();
+});
 </script>
 </body>
 </html>
