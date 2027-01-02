@@ -89,8 +89,7 @@ button:active{transform:scale(.95);filter:brightness(1.4)}
     <small>HERO EXPERIENCE</small>
   </div>
   <div class="currency">
-    <span class="gold">GOLD: 1000 ✦</span>
-    <span class="diamond">DIAMOND: 50 ♦</span>
+    <span class="gold" id="coinDisplay">COINS: 1000 ✦</span>
   </div>
   <div class="hero">
     <div class="hero-cape"></div><div class="hero-leg"></div><div class="hero-leg right"></div>
@@ -122,6 +121,7 @@ button:active{transform:scale(.95);filter:brightness(1.4)}
     <div>HP: <span id="health">100</span></div>
     <div class="hpbar"><span id="hp"></span></div>
     <div>SCORE: <span id="score">0</span></div>
+    <div>COINS: <span id="gameCoins">1000</span></div>
     <div>MONSTERS: <span id="count">0</span></div>
     <div id="message">SURVIVE THE DUNGEON!</div>
   </div>
@@ -190,9 +190,30 @@ let lastAttack=0;
 
 const player={
   x:0,y:0,r:17,hp:100,maxHp:100,
-  level:1,xp:0,score:0,speed:235,
+  level:1,xp:0,score:0,speed:235,coins:1000,
   facing:"down",walkTime:0,hitCooldown:0,hitFlash:0
 };
+
+const PROFILE_SAVE_KEY="dungeon_survival_v1_profile";
+let bestLevel=1;
+try{
+  const saved=JSON.parse(localStorage.getItem(PROFILE_SAVE_KEY)||"{}");
+  bestLevel=Math.max(1,Math.floor(Number(saved.bestLevel)||1));
+  player.coins=Math.max(0,Math.floor(Number(saved.coins)||0));
+}catch(err){
+  bestLevel=1;
+  player.coins=1000;
+}
+function saveProfile(){
+  try{localStorage.setItem(PROFILE_SAVE_KEY,JSON.stringify({bestLevel,coins:player.coins}))}catch(err){}
+  updateProfileUI();
+}
+function updateProfileUI(){
+  const levelLabel=document.getElementById("lobbyLevel");
+  const coinLabel=document.getElementById("coinDisplay");
+  if(levelLabel)levelLabel.textContent=bestLevel;
+  if(coinLabel)coinLabel.textContent="COINS: "+player.coins+" ✦";
+}
 
 function resize(){
   const rect=canvas.getBoundingClientRect();
@@ -368,19 +389,24 @@ function backLobby(){
   playMenu();playing=false;releaseJoystick();
   document.getElementById("gameScreen").style.display="none";
   document.getElementById("lobby").style.display="block";
-  document.getElementById("lobbyLevel").textContent=player.level;
+  updateProfileUI();
   document.getElementById("lobbyXp").style.width=player.xp+"%";
 }
 function updateHud(){
   document.getElementById("health").textContent=Math.ceil(player.hp);
   document.getElementById("hp").style.width=Math.max(0,player.hp/player.maxHp*100)+"%";
   document.getElementById("score").textContent=player.score;
+  document.getElementById("gameCoins").textContent=player.coins;
   document.getElementById("count").textContent=enemies.length;
   document.getElementById("gameStats").textContent="WAVE "+wave+" | LEVEL "+player.level+" | XP "+player.xp+"/100";
 }
 function levelUp(){
   player.level++;
   player.xp=0;
+  if(player.level>bestLevel){
+    bestLevel=player.level;
+    saveProfile();
+  }
   document.getElementById("message").textContent="LEVEL UP!";
   playStart();
 }
@@ -402,6 +428,10 @@ function attack(){
       e.hp--;
       if(e.hp<=0){
         player.score+=10*e.level;
+        const coinReward=5+e.level*2;
+        player.coins+=coinReward;
+        saveProfile();
+        document.getElementById("message").textContent="MONSTER DEFEATED! +"+coinReward+" COINS";
         player.xp+=20;
         if(player.xp>=100)levelUp();
         return false;
