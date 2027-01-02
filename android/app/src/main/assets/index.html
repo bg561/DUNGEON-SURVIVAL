@@ -38,7 +38,9 @@ button:active{transform:scale(.95);filter:brightness(1.4)}
 .menu-right button{min-width:115px}
 .play-area{position:absolute;bottom:4%;left:50%;transform:translateX(-50%)}
 #playButton{font-size:22px;padding:15px 55px;background:linear-gradient(135deg,#b57b2b,#573719);border:2px solid #f5d18b;box-shadow:0 0 25px #e6a74766}
-.currency{position:absolute;right:3%;top:4%;color:#f5d28d;font-weight:bold;font-size:clamp(10px,2.7vw,14px)}
+.currency{position:absolute;right:3%;top:4%;font-weight:bold;font-size:clamp(10px,2.7vw,14px);display:flex;gap:10px}
+.gold{color:#f5d28d}
+.diamond{color:#38bfff;text-shadow:0 0 9px #159dff,0 0 17px #0879d8}
 #gameScreen{position:absolute;inset:0;display:none;background:#101b1c}
 #game{position:absolute;inset:0;width:100%;height:100%}
 .hud{position:absolute;top:10px;left:12px;min-width:190px;padding:10px;background:#090e14e8;border:1px solid #8e754a;border-radius:8px;font-size:12px;pointer-events:none}
@@ -67,7 +69,10 @@ button:active{transform:scale(.95);filter:brightness(1.4)}
     <div class="xpbar"><span id="lobbyXp"></span></div>
     <small>HERO EXPERIENCE</small>
   </div>
-  <div class="currency">GOLD: 1000 ✦ &nbsp; DIAMOND: 50 ♦</div>
+  <div class="currency">
+    <span class="gold">GOLD: 1000 ✦</span>
+    <span class="diamond">DIAMOND: 50 ♦</span>
+  </div>
   <div class="hero">
     <div class="hero-cape"></div><div class="hero-leg"></div><div class="hero-leg right"></div>
     <div class="hero-body"></div><div class="hero-head"></div><div class="hero-sword"></div>
@@ -204,13 +209,16 @@ function generateDungeon(){
 
   player.x=9.5*TILE;
   player.y=9.5*TILE;
-  portal={x:15.5*TILE,y:15.5*TILE,active:false};
 
+  // Portal berada di tengah dungeon, dekat titik spawn pemain.
+  portal={x:9.5*TILE,y:9.5*TILE,active:false};
+
+  // Potion memiliki waktu respawn masing-masing.
   potions=[
-    {x:3.5*TILE,y:3.5*TILE,used:false},
-    {x:15.5*TILE,y:3.5*TILE,used:false},
-    {x:3.5*TILE,y:15.5*TILE,used:false},
-    {x:15.5*TILE,y:10.5*TILE,used:false}
+    {x:3.5*TILE,y:3.5*TILE,used:false,respawnTimer:0},
+    {x:15.5*TILE,y:3.5*TILE,used:false,respawnTimer:0},
+    {x:3.5*TILE,y:15.5*TILE,used:false,respawnTimer:0},
+    {x:15.5*TILE,y:10.5*TILE,used:false,respawnTimer:0}
   ];
 
   arrows=[
@@ -354,7 +362,6 @@ function updateHud(){
 function levelUp(){
   player.level++;
   player.xp=0;
-  // HP tidak bertambah saat level naik.
   document.getElementById("message").textContent="LEVEL UP!";
   playStart();
 }
@@ -464,7 +471,6 @@ function updateMonster(e,dt){
     return;
   }
 
-  // Perbarui jalur berkala agar monster tidak menabrak tembok.
   e.pathTimer-=dt;
   if(e.pathTimer<=0||!e.path.length){
     e.path=findPath(e.x,e.y,player.x,player.y);
@@ -481,7 +487,6 @@ function updateMonster(e,dt){
     }
   }
 
-  // Anti-nyangkut.
   const moved=Math.hypot(e.x-e.lastX,e.y-e.lastY);
   if(moved<.5&&d>player.r+e.r+12)e.stuckTimer+=dt;
   else e.stuckTimer=0;
@@ -501,11 +506,19 @@ function updateMonster(e,dt){
   }
 }
 
-function updateItems(){
+function updateItems(dt){
   for(const p of potions){
-    if(p.used)continue;
+    if(p.used){
+      p.respawnTimer-=dt;
+      if(p.respawnTimer<=0){
+        p.used=false;
+        p.respawnTimer=0;
+      }
+      continue;
+    }
     if(Math.hypot(player.x-p.x,player.y-p.y)<player.r+22){
       p.used=true;
+      p.respawnTimer=10;
       player.hp=Math.min(player.maxHp,player.hp+30);
       document.getElementById("message").textContent="HEALING POTION +30 HP";
       playHeal();
@@ -517,7 +530,6 @@ function updateItems(){
       document.getElementById("message").textContent="VICTORY! DUNGEON COMPLETED!";
     }else{
       wave++;
-      // Tidak ada pemulihan HP saat wave naik.
       startWave();playPortal();
     }
   }
@@ -620,7 +632,6 @@ function drawPlayer(){
   ctx.fillStyle="#ffbd45";ctx.shadowColor="#ff9d25";ctx.shadowBlur=12;ctx.fillRect(-7,-24,14,3);ctx.shadowBlur=0;
   ctx.fillStyle="#8b2537";ctx.beginPath();ctx.moveTo(0,-36);ctx.lineTo(-4,-45);ctx.lineTo(4,-45);ctx.closePath();ctx.fill();
 
-  // Senjata berubah arah, badan karakter tetap tegak.
   const angles={right:0,left:Math.PI,up:-Math.PI/2,down:Math.PI/2};
   ctx.save();ctx.translate(0,-3);ctx.rotate(angles[player.facing]);
   ctx.fillStyle="#e5efff";ctx.fillRect(12,-3,30,5);
@@ -750,7 +761,7 @@ function update(dt){
 
   enemies.forEach(e=>updateMonster(e,dt));
   if(enemies.length===0&&!waveCleared)clearWave();
-  updateItems();
+  updateItems(dt);
 
   const worldW=MAP_W*TILE,worldH=MAP_H*TILE;
   const targetX=Math.max(0,Math.min(worldW-W,player.x-W/2));
