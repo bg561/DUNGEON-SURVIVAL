@@ -199,7 +199,7 @@ let bestLevel=1;
 try{
   const saved=JSON.parse(localStorage.getItem(PROFILE_SAVE_KEY)||"{}");
   bestLevel=Math.max(1,Math.floor(Number(saved.bestLevel)||1));
-  player.coins=Math.max(0,Math.floor(Number(saved.coins)||0));
+  if(saved.coins!==undefined)player.coins=Math.max(0,Math.floor(Number(saved.coins)||0));
 }catch(err){
   bestLevel=1;
   player.coins=1000;
@@ -214,6 +214,7 @@ function updateProfileUI(){
   if(levelLabel)levelLabel.textContent=bestLevel;
   if(coinLabel)coinLabel.textContent="COINS: "+player.coins+" ✦";
 }
+updateProfileUI();
 
 function resize(){
   const rect=canvas.getBoundingClientRect();
