@@ -90,6 +90,7 @@ button:active{transform:scale(.95);filter:brightness(1.4)}
   </div>
   <div class="currency">
     <span class="gold" id="coinDisplay">COINS: 1000 ✦</span>
+    <span class="diamond" id="diamondDisplay">DIAMONDS: 50 ◆</span>
   </div>
   <div class="hero">
     <div class="hero-cape"></div><div class="hero-leg"></div><div class="hero-leg right"></div>
@@ -122,6 +123,7 @@ button:active{transform:scale(.95);filter:brightness(1.4)}
     <div class="hpbar"><span id="hp"></span></div>
     <div>SCORE: <span id="score">0</span></div>
     <div>COINS: <span id="gameCoins">1000</span></div>
+    <div>DIAMONDS: <span id="gameDiamonds">50</span></div>
     <div>MONSTERS: <span id="count">0</span></div>
     <div id="message">SURVIVE THE DUNGEON!</div>
   </div>
@@ -190,7 +192,7 @@ let lastAttack=0;
 
 const player={
   x:0,y:0,r:17,hp:100,maxHp:100,
-  level:1,xp:0,score:0,speed:235,coins:1000,
+  level:1,xp:0,score:0,speed:235,coins:1000,diamonds:50,
   facing:"down",walkTime:0,hitCooldown:0,hitFlash:0
 };
 
@@ -200,19 +202,22 @@ try{
   const saved=JSON.parse(localStorage.getItem(PROFILE_SAVE_KEY)||"{}");
   bestLevel=Math.max(1,Math.floor(Number(saved.bestLevel)||1));
   if(saved.coins!==undefined)player.coins=Math.max(0,Math.floor(Number(saved.coins)||0));
+  if(saved.diamonds!==undefined)player.diamonds=Math.max(0,Math.floor(Number(saved.diamonds)||0));
 }catch(err){
   bestLevel=1;
   player.coins=1000;
 }
 function saveProfile(){
-  try{localStorage.setItem(PROFILE_SAVE_KEY,JSON.stringify({bestLevel,coins:player.coins}))}catch(err){}
+  try{localStorage.setItem(PROFILE_SAVE_KEY,JSON.stringify({bestLevel,coins:player.coins,diamonds:player.diamonds}))}catch(err){}
   updateProfileUI();
 }
 function updateProfileUI(){
   const levelLabel=document.getElementById("lobbyLevel");
   const coinLabel=document.getElementById("coinDisplay");
+  const diamondLabel=document.getElementById("diamondDisplay");
   if(levelLabel)levelLabel.textContent=bestLevel;
   if(coinLabel)coinLabel.textContent="COINS: "+player.coins+" ✦";
+  if(diamondLabel)diamondLabel.textContent="DIAMONDS: "+player.diamonds+" ◆";
 }
 updateProfileUI();
 
@@ -398,6 +403,7 @@ function updateHud(){
   document.getElementById("hp").style.width=Math.max(0,player.hp/player.maxHp*100)+"%";
   document.getElementById("score").textContent=player.score;
   document.getElementById("gameCoins").textContent=player.coins;
+  document.getElementById("gameDiamonds").textContent=player.diamonds;
   document.getElementById("count").textContent=enemies.length;
   document.getElementById("gameStats").textContent="WAVE "+wave+" | LEVEL "+player.level+" | XP "+player.xp+"/100";
 }
